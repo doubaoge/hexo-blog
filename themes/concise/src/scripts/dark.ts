@@ -23,7 +23,7 @@ const applyTheme = (theme: Theme) => {
   syncGiscusTheme(theme);
 };
 
-// 圆形扩散切换：以触发点为圆心，新主题从圆形裁切口内扩散展开
+// 圆形扩散切换：圆心固定取右上角切换按钮的中心，新主题从该圆形裁切口内扩散展开
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const applyThemeWithRipple = (theme: Theme, origin: { x: number; y: number }) => {
@@ -34,11 +34,14 @@ const applyThemeWithRipple = (theme: Theme, origin: { x: number; y: number }) =>
     return;
   }
 
-  const diameter = Math.hypot(
-    Math.max(origin.x, window.innerWidth - origin.x),
-    Math.max(origin.y, window.innerHeight - origin.y),
-  );
-  const radius = Math.ceil(diameter);
+  // 取按钮到视口四角的最远距离，保证圆形扩散后能完整覆盖整屏
+  const cornerDist = [
+    Math.hypot(origin.x, origin.y),
+    Math.hypot(origin.x, window.innerHeight - origin.y),
+    Math.hypot(window.innerWidth - origin.x, origin.y),
+    Math.hypot(window.innerWidth - origin.x, window.innerHeight - origin.y),
+  ];
+  const radius = Math.ceil(Math.max(...cornerDist));
 
   const animation = root.animate(
     [
@@ -46,8 +49,8 @@ const applyThemeWithRipple = (theme: Theme, origin: { x: number; y: number }) =>
       { clipPath: `circle(${radius}px at ${origin.x}px ${origin.y}px)` },
     ],
     {
-      duration: 480,
-      easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      duration: 600,
+      easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
       fill: 'forwards',
     },
   );
@@ -71,13 +74,13 @@ function syncGiscusTheme (theme: Theme) {
   );
 }
 
-modeSwitcher?.addEventListener('click', (e) => {
-  e.stopPropagation();
+modeSwitcher?.addEventListener('click', () => {
   const next: Theme = root.classList.contains('dark-mode') ? 'light' : 'dark';
+  // 圆心固定为右上角按钮中心，不跟随鼠标落点
   const rect = modeSwitcher.getBoundingClientRect();
   const origin = {
-    x: e.clientX || rect.left + rect.width / 2,
-    y: e.clientY || rect.top + rect.height / 2,
+    x: rect.left + rect.width / 2,
+    y: rect.top + rect.height / 2,
   };
   applyThemeWithRipple(next, origin);
   try {
