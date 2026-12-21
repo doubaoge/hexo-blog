@@ -12,10 +12,6 @@ header.page-header
         a(href=url_for('tags/')) 标签
       li.nav-item
         a(href=url_for('friends/')) 友链
-  //- 日夜切换与搜索定位到板块右上角（红框位），与下方 900px 内容板块右缘对齐
-  //- 日夜切换：浅色模式显示月亮，深色模式显示太阳；图标由 dark.js 随主题同步替换
-  button.mode-switch(type='button', aria-label='切换深色模式', title='切换深色模式')
-    != icon('DarkTheme')
   button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
     != icon('search')
   div.search-panel(role='dialog', aria-label='站内搜索')
@@ -24,7 +20,10 @@ header.page-header
       input.search-input(type='search', placeholder='搜索标题、分类、标签、正文…', aria-label='搜索关键词', autocomplete='off')
       span.search-hint 输入关键词，搜索标题、分类、标签和正文
     ul.search-results
-  //- 右下角返回顶部悬浮按钮：滚动超过一定距离显示，点击平滑回顶
+  //- 右下角悬浮：日夜切换（浅色月亮/深色太阳，图标由 dark.js 同步）与返回顶部并排
+  button.mode-switch(type='button', aria-label='切换深色模式', title='切换深色模式')
+    != icon('DarkTheme')
+  //- 返回顶部悬浮按钮：滚动超过一定距离显示，点击平滑回顶
   button.back-top(type='button', aria-label='返回顶部', title='返回顶部')
     != icon('backTop')
   if is_home() || is_archive() || is_tag() || is_category() || is_current('friends/') || is_current('tags/') || is_current('categories/')

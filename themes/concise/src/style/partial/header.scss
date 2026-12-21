@@ -41,8 +41,7 @@
       transition: all 0.35s ease-in-out;
     }
   }
-  // 两个按钮定位到板块右上角（红框位），相对整个 header 定位，右缘与下方 900px 内容板块对齐
-  .mode-switch,
+  // 搜索按钮定位到板块右上角（红框位），相对整个 header 定位，右缘与下方 900px 内容板块对齐
   .search-toggle {
     position: absolute;
     top: 20px;
@@ -64,9 +63,6 @@
   }
   .search-toggle {
     right: max(20px, calc((100% - 900px) / 2));
-  }
-  .mode-switch {
-    right: calc(max(20px, calc((100% - 900px) / 2)) + 42px);
   }
   // 搜索面板：覆盖层，贴着导航栏下方展开，宽屏居中、窄屏贴边
   .search-panel {
@@ -189,7 +185,7 @@ body.search-open {
   overflow: hidden;
 }
 
-// 返回顶部悬浮按钮：右下角，跟随主题配色，兼容日夜模式
+// 右下角悬浮：返回顶部，滚动超过一定距离显示，跟随主题配色兼容日夜模式
 .back-top {
   position: fixed;
   right: 24px;
@@ -231,5 +227,39 @@ body.search-open {
     bottom: 24px;
     width: 40px;
     height: 40px;
+  }
+  .mode-switch {
+    right: 62px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+// 右下角悬浮：日夜切换，与返回顶部并排，跟随主题配色兼容日夜模式
+.mode-switch {
+  position: fixed;
+  right: 84px;
+  bottom: 32px;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--bkg-color);
+  color: var(--text-title-color);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+  &:hover {
+    color: var(--link-active-color);
+    border-color: var(--link-active-color);
   }
 }
