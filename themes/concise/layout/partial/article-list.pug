@@ -22,14 +22,14 @@ ul.article-list
       .img-wrapper
         if thumbTemplate
           img(
-            src=thumbUrl(cover, 320),
-            srcset=[320, 480, 640].map((w) => `${thumbUrl(cover, w)} ${w}w`).join(', '),
-            sizes='160px',
+            src=thumbUrl(cover, 440),
+            srcset=[440, 640, 880].map((w) => `${thumbUrl(cover, w)} ${w}w`).join(', '),
+            sizes='220px',
             alt=_post.title || '封面图',
-            width='160',
-            height='90',
+            width='220',
+            height='124',
             loading='lazy',
             decoding='async'
           )
         else
-          img(src=cover, alt=_post.title || '封面图', width='160', height='90', loading='lazy', decoding='async')
+          img(src=cover, alt=_post.title || '封面图', width='220', height='124', loading='lazy', decoding='async')

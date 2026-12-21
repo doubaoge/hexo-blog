@@ -31,7 +31,7 @@
     transition: all 200ms ease;
     font-size: 16px;
     line-height: 24px;
-    max-width: 580px;
+    max-width: 680px;
   }
   .article-time {
     color: var(--text-second-color);
@@ -70,8 +70,8 @@
   // 右侧固定缩略图：16:9，与文字并排，不遮挡
   .img-wrapper {
     flex-shrink: 0;
-    width: 160px;
-    height: 90px;
+    width: 220px;
+    height: 124px;
     border-radius: 8px;
     overflow: hidden;
     img {
