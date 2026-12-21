@@ -9,6 +9,7 @@
     position: relative;
     display: flex;
     align-items: center;
+    justify-content: center;
     max-width: 900px;
     margin: 0 auto;
   }
@@ -17,7 +18,6 @@
     justify-content: center;
     align-items: center;
     flex-direction: row;
-    flex: 1;
   }
   .nav-item {
     margin: 17px;
@@ -26,28 +26,33 @@
       transition: all 0.35s ease-in-out;
     }
   }
-  // 两个按钮排在菜单行最右侧，右缘与下方内容板块对齐
+  // 两个按钮定位到板块右上角（红框位），右缘与下方 900px 内容板块对齐
   .mode-switch,
   .search-toggle {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
     justify-content: center;
     width: 36px;
     height: 36px;
-    margin: 0 6px;
     padding: 0;
     border: 0;
     background: none;
     color: inherit;
     cursor: pointer;
-    &.search-toggle {
-      margin-right: 0;
-    }
     .icon {
       width: 20px;
       height: 20px;
       font-size: 20px;
     }
+  }
+  .search-toggle {
+    right: 0;
+  }
+  .mode-switch {
+    right: 42px;
   }
   // 搜索面板：覆盖层，贴着导航栏下方展开，宽屏居中、窄屏贴边
   .search-panel {
