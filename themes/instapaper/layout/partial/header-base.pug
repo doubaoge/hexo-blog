@@ -52,9 +52,8 @@ head
       if (href) link.setAttribute('href', href);
     })();
   link(rel='stylesheet', href=versioned_url('style/index.css'))
-  //- 全站正文字体：仅使用外链 woff2，不加载本地 Noto Serif
-  link(rel='preload', href='https://p3-luna.douyinpic.com/img/tos-cn-i-b829550vbb/cc51176adfcf49fbafca3cb5af02ae4d~tplv-b829550vbb-image.image', as='font', type='font/woff2', crossorigin)
-  style!= `@font-face{font-family:'Custom Blog Font';font-style:normal;font-weight:400;font-display:swap;src:url('https://p3-luna.douyinpic.com/img/tos-cn-i-b829550vbb/cc51176adfcf49fbafca3cb5af02ae4d~tplv-b829550vbb-image.image') format('woff2')}`
+  //- 全站正文字体：阿里妈妈方圆体 VF（外链 woff2），字体族名以文件内注册名为准
+  style!= `@font-face{font-family:'Alimama FangYuanTi VF';font-style:normal;font-weight:100 700;font-display:swap;src:url('https://p3-luna.douyinpic.com/img/tos-cn-i-b829550vbb/cc51176adfcf49fbafca3cb5af02ae4d~tplv-b829550vbb-image.image') format('woff2')}`
   //- defer：下载不阻塞解析，DOM 就绪后按顺序执行；首帧深浅色由上面的内联脚本处理
   script(src=versioned_url('scripts/dark.js'), defer)
   if is_post()
