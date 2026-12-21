@@ -24,7 +24,7 @@ friends:
   - name: 拾光小栈
     url: https://www.iemax.cn/
     logo: https://p3-luna.douyinpic.com/img/tos-cn-i-b829550vbb/a61c3a25e01f4c2eb4247b4b71dc1a0f~tplv-b829550vbb-image.jpg
-    intro: 拾光小栈
+    intro: 工作如渡劫，日复一日，法力渐失。
 darkMode: auto # 默认深浅色：auto 跟随系统，light / dark 固定；访客手动切换后以访客的选择为准
 thumbnail: # 列表页头图的缩略图地址，{url} 换成原图地址，{width} 换成需要的宽度（320 / 480 / 640）；留空直接用原图
   url: # 例如 Cloudflare Worker 缩图：'{url}?w={width}'，阿里云 OSS：'{url}?x-oss-process=image/resize,w_{width}/format,webp'
