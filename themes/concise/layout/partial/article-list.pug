@@ -3,27 +3,26 @@
   // 图片按 cover 铺满、裁掉多余部分，宽图要铺满 80px 高需要更宽的图：按最宽 2.4:1 估算，要 192px 宽
   const thumbTemplate = theme.thumbnail && theme.thumbnail.url;
   const thumbUrl = (src, width) => thumbTemplate.replace(/\{url\}/g, src).replace(/\{width\}/g, width);
+  const defaultCover = url_for('images/default-cover.svg');
 ul.article-list
   each _post in page.posts.data
+    - const cover = _post.featured_image ? url_for(_post.featured_image) : defaultCover;
     li(class=_post.featured_image ? ['has-img', 'article-list-item'] : ['article-list-item'])
       div
         a.article-title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title|| '无标题' }
       .article-preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
       .article-time #{ time(_post.date, 'YYYY-MM-DD') }
-      if _post.featured_image
-        - const poster = url_for(_post.featured_image);
-        //- 用 img 而不是背景图：可以懒加载、按屏幕密度选尺寸；width / height 保证样式表生效前也不会撑大
-        .img-wrapper
-          if thumbTemplate
-            img(
-              src=thumbUrl(poster, 320),
-              srcset=[320, 480, 640].map((w) => `${thumbUrl(poster, w)} ${w}w`).join(', '),
-              sizes='192px',
-              alt='',
-              width='150',
-              height='80',
-              loading='lazy',
-              decoding='async'
-            )
-          else
-            img(src=poster, alt='', width='150', height='80', loading='lazy', decoding='async')
+      .img-wrapper
+        if thumbTemplate
+          img(
+            src=thumbUrl(cover, 320),
+            srcset=[320, 480, 640].map((w) => `${thumbUrl(cover, w)} ${w}w`).join(', '),
+            sizes='192px',
+            alt=_post.title || '封面图',
+            width='150',
+            height='80',
+            loading='lazy',
+            decoding='async'
+          )
+        else
+          img(src=cover, alt=_post.title || '封面图', width='150', height='80', loading='lazy', decoding='async')

@@ -7,17 +7,20 @@ section.post-page
         span.tags
           each tag in page.tags.data
             a(href=url_for(tag.path)) ##{ tag.name }
-  if page.featured_image
-    .feature-img
-      //- 头图通常就是 LCP 元素，提高下载优先级；开启 image_size 时带上真实宽高
-      - const featureSize = image_size(page.featured_image);
-      img(
-        src=url_for(page.featured_image),
-        alt=page.title || 'feature-img',
-        fetchpriority='high',
-        width=featureSize && featureSize.width,
-        height=featureSize && featureSize.height
-      )
+  -
+    // 文章内没有配置特色图时，用轻量 SVG 封面兜底
+    const defaultCover = url_for('images/default-cover.svg');
+    const featureImage = page.featured_image ? url_for(page.featured_image) : defaultCover;
+  .feature-img
+    //- 头图通常就是 LCP 元素，提高下载优先级；开启 image_size 时带上真实宽高
+    - const featureSize = page.featured_image ? image_size(page.featured_image) : null;
+    img(
+      src=featureImage,
+      alt=page.title || '封面图',
+      fetchpriority='high',
+      width=featureSize && featureSize.width,
+      height=featureSize && featureSize.height
+    )
   -
     const tocConfig = theme.toc || {};
     const tocHtml =
