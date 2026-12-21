@@ -40,6 +40,39 @@
     display: flex;
     align-items: center;
   }
+  // 底部一行：博主名称 · 日期 · 标签（最多 3 个）
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text-second-color);
+    .article-author {
+      font-weight: 600;
+      color: var(--text-title-color);
+    }
+    .article-tags {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      a {
+        display: inline-block;
+        padding: 1px 8px;
+        border: 1px solid var(--border-color);
+        border-radius: 999px;
+        font-size: 12px;
+        color: var(--text-second-color);
+        transition: all 0.2s ease;
+        &:hover {
+          color: var(--bkg-color);
+          background: var(--switch-bg-color);
+          border-color: var(--switch-bg-color);
+        }
+      }
+    }
+  }
   // 右侧固定缩略图：16:9，与文字并排，不遮挡
   .img-wrapper {
     flex-shrink: 0;
