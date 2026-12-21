@@ -71,11 +71,11 @@
     pointer-events: none;
     max-width: 720px;
     margin: 0 auto;
-    // 顶部三角箭头：正对右侧搜索图标（距右边 28px，与按钮中心对齐）
+    // 顶部三角箭头：正对右侧搜索图标中心（按钮 right:0、宽 36px，中心距右缘 18px；箭头宽 16px，中心对齐则 right: 10px）
     .search-arrow {
       position: absolute;
       top: -8px;
-      right: 28px;
+      right: 10px;
       width: 16px;
       height: 16px;
       background: var(--bkg-color);
