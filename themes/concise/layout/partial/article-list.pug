@@ -3,7 +3,6 @@
   const thumbTemplate = theme.thumbnail && theme.thumbnail.url;
   const thumbUrl = (src, width) => thumbTemplate.replace(/\{url\}/g, src).replace(/\{width\}/g, width);
   const defaultCover = url_for('images/default-cover.svg');
-  const author = config.author || theme.author || '';
 ul.article-list
   each _post in page.posts.data
     - const cover = _post.featured_image ? url_for(_post.featured_image) : defaultCover;
@@ -13,11 +12,10 @@ ul.article-list
         a.article-title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title|| '无标题' }
         .article-preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
         .article-meta
-          span.article-author #{ author }
           span.article-time #{ time(_post.date, 'YYYY-MM-DD') }
           if tags.length
             .article-tags
-              each tag in tags.slice(0, 3)
+              each tag in tags.slice(0, 4)
                 a(href=url_for(tag.path), rel='tag') ##{ tag.name }
       .img-wrapper
         if thumbTemplate

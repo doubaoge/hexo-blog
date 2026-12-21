@@ -40,7 +40,7 @@
     display: flex;
     align-items: center;
   }
-  // 底部一行：博主名称 · 日期 · 标签（最多 3 个）
+  // 底部一行：日期 · 标签（最多 4 个）
   .article-meta {
     display: flex;
     flex-wrap: wrap;
@@ -49,10 +49,6 @@
     margin-top: 6px;
     font-size: 13px;
     color: var(--text-second-color);
-    .article-author {
-      font-weight: 600;
-      color: var(--text-title-color);
-    }
     .article-tags {
       display: inline-flex;
       flex-wrap: wrap;
