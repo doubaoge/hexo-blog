@@ -1,0 +1,8 @@
+section.tags-page.main-container
+  if site.tags && site.tags.length
+    ul.tag-cloud
+      each tag in site.tags.data
+        li.tag-cloud-item
+          a(href=url_for(tag.path)) ##{ tag.name }
+  else
+    .tags-empty 暂无标签。

@@ -1,0 +1,39 @@
+comment:
+  giscus:
+    enable: false
+    repo: # owner/repo
+    repoId:
+    category:
+    categoryId:
+    mapping: og:title
+    strict: false
+    reactionsEnabled: true
+    inputPosition: bottom
+    lang: zh-CN
+    lightTheme: light
+    darkTheme: dark_dimmed
+socialList:
+  - name: telegram
+    url: 
+  - name: github
+    url: 
+  - name: mail
+    url: 
+darkMode: auto # 默认深浅色：auto 跟随系统，light / dark 固定；访客手动切换后以访客的选择为准
+thumbnail: # 列表页头图的缩略图地址，{url} 换成原图地址，{width} 换成需要的宽度（320 / 480 / 640）；留空直接用原图
+  url: # 例如 Cloudflare Worker 缩图：'{url}?w={width}'，阿里云 OSS：'{url}?x-oss-process=image/resize,w_{width}/format,webp'
+image_size:
+  enable: false # 生成时读取图片宽高写进 <img>，避免加载时页面跳动；远程图片的结果缓存在博客根目录的 image-sizes.json
+toc:
+  enable: true # 文章大纲，单篇文章可在 front-matter 写 toc: false 关闭
+  min_depth: 2
+  max_depth: 3
+shiki: # 站点 _config.yml 设置 syntax_highlighter: shiki 时使用的配色，可选值见 https://shiki.style/themes
+  light: github-light-default
+  dark: github-dark-dimmed
+highlight: # 使用 highlight.js 时加载的配色
+  light: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/default.min.css
+  dark: https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/tokyo-night-dark.min.css
+copyright:
+  enable: true
+  license: '本文采用<a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可'

@@ -1,0 +1,87 @@
+-
+  const toList = (v) => {
+    if (!v) return [];
+    if (typeof v === 'string') return v.split(',');
+    if (Array.isArray(v)) return v;
+    return typeof v.toArray === 'function' ? v.toArray() : [];
+  };
+  const keywords = toList(page.keywords).length ? toList(page.keywords) : toList(config.keywords);
+  const pageTitle = page.title ? `${page.title} | ${config.title}` : config.title;
+head
+  meta(charset='UTF-8')
+  meta(name='viewport', content='width=device-width, initial-scale=1')
+  meta(name='renderer', content='webkit')
+  meta(name='color-scheme', content='light dark')
+  meta(name='author', content=config.author)
+  meta(name='description', content=page.description || config.description)
+  if keywords.length
+    meta(name='keywords', content=keywords.map((k) => String(k).trim()).join(', '))
+  title #{ pageTitle }
+  //- og:title 只放文章标题（不带站点名），giscus 的 og:title 映射依赖它
+  meta(property='og:title', content=page.title || config.title)
+  meta(property='og:type', content=is_post() ? 'article' : 'website')
+  meta(property='og:url', content=url.replace(/index\.html$/, ''))
+  link(rel='icon', type='image/x-icon', href=url_for('images/favicon.ico'))
+  //- 只有使用 highlight.js 时才需要加载它的配色；Shiki 的配色已内联在代码块里
+  if (config.syntax_highlighter || 'highlight.js') === 'highlight.js'
+    link#hljs-theme(
+      rel='stylesheet',
+      href=theme.highlight.light,
+      data-light=theme.highlight.light,
+      data-dark=theme.highlight.dark
+    )
+  //- 在首帧渲染前确定主题，避免深色模式闪烁
+  script.
+    (function () {
+      var theme;
+      try {
+        theme = localStorage.getItem('theme');
+      } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        var mode = document.documentElement.getAttribute('data-dark-mode');
+        theme =
+          mode === 'light' || mode === 'dark'
+            ? mode
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+      }
+      document.documentElement.classList.add(theme + '-mode');
+      var link = document.getElementById('hljs-theme');
+      var href = link && link.getAttribute('data-' + theme);
+      if (href) link.setAttribute('href', href);
+    })();
+  link(rel='stylesheet', href=versioned_url('style/index.css'))
+  //- Noto Serif 只覆盖拉丁字符（中文走系统衬线字体），自托管在主题 source/fonts/ 下，
+  //- 不再依赖 Google Fonts。unicode-range 保证只有页面用到对应字符时才下载
+  -
+    const fontFaces = [
+      {
+        file: 'fonts/noto-serif-latin-ext.woff2',
+        range:
+          'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF',
+      },
+      {
+        file: 'fonts/noto-serif-latin.woff2',
+        range:
+          'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+      },
+    ];
+    const fontCss = fontFaces
+      .map(
+        (f) =>
+          `@font-face{font-family:'Noto Serif';font-style:normal;font-weight:400;font-display:swap;src:url(${url_for(f.file)}) format('woff2');unicode-range:${f.range}}`
+      )
+      .join('');
+  link(
+    rel='preload',
+    href=url_for('fonts/noto-serif-latin.woff2'),
+    as='font',
+    type='font/woff2',
+    crossorigin
+  )
+  style!= fontCss
+  //- defer：下载不阻塞解析，DOM 就绪后按顺序执行；首帧深浅色由上面的内联脚本处理
+  script(src=versioned_url('scripts/dark.js'), defer)
+  if is_post()
+    script(src=versioned_url('scripts/post.js'), defer)

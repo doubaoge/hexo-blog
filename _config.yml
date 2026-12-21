@@ -43,13 +43,13 @@ render_drafts: false
 post_asset_folder: false
 relative_link: false
 future: true
-syntax_highlighter: highlight.js
+syntax_highlighter: shiki
 highlight:
-  line_number: false
+  line_number: true
   auto_detect: false
   tab_replace: ''
   wrap: true
-  hljs: true
+  hljs: false
 prismjs:
   preprocess: true
   line_number: true
@@ -93,25 +93,24 @@ include:
 exclude:
 ignore:
 
-# 站内搜索（hexo-generator-json-content）
-jsonContent:
-  dateFormat: YYYY/MM/DD
-  pages: false
-  posts:
-    tags: true
-    title: true
-    date: true
-    text: true
-    permalink: true
-    photos: true
-  file: content.json
-
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: hexo-theme-huhu
+theme: instapaper
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ''
+
+# RSS（hexo-generator-feed）
+feed:
+  type: atom
+  path: atom.xml
+  limit: 20
+  hub:
+  content:
+  content_limit: 140
+  content_limit_delim: ''
+  order_by: -date
+  icon: images/favicon.ico

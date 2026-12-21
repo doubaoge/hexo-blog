@@ -1,0 +1,151 @@
+@use 'variables' as *;
+body {
+  font-family: $fontSerif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+code,
+kbd,
+samp,
+pre {
+  font-family: $fontMono;
+}
+@mixin light-theme {
+  color-scheme: light;
+  --text-color: #{$textColor};
+  --text-title-color: #{$textTitleColor};
+  --bkg-color: #{$backgroundColor};
+  --link-color: #{$linkColor};
+  --link-active-color: #{$linkActiveColor};
+  --text-second-color: #{$textSecondColor};
+  --border-color: #{$borderColor};
+  --article-text-color: #{$articleTextColor};
+  --post-link-color: #{$postLinkColor};
+
+  --post-info-color: #{$infoColor};
+  --switch-bg-color: #{$switchBgColor};
+  --img-bg-color: #{$imgBgColor};
+  --caption-bg-color: #{$captionBgColor};
+  --code-color: #{$codeColor};
+  --code-bg-color: #{$codeBgColor};
+  --mark-bg-color: #{$markBgColor};
+  --code-block-bg: #{$codeBlockBg};
+  --code-block-border: #{$codeBlockBorder};
+  --code-line-mark-bg: #{$codeLineMarkBg};
+}
+
+@mixin dark-theme {
+  color-scheme: dark;
+  --text-color: #{$textColorDark};
+  --text-title-color: #{$textTitleDark};
+  --bkg-color: #{$backgroundColorDark};
+  --link-color: #{$linkColorDark};
+  --link-active-color: #{$linkActiveColorDark};
+  --text-second-color: #{$textSecondColorDark};
+  --border-color: #{$borderColorDark};
+  --article-text-color: #{$textColorDark};
+  --post-link-color: #{$postLinkDark};
+
+  --post-info-color: #{$infoDark};
+  --switch-bg-color: #{$switchBgDark};
+  --img-bg-color: #{$imgBgDark};
+  --caption-bg-color: #{$captionBgDark};
+  --code-color: #{$codeDark};
+  --code-bg-color: #{$codeBgDark};
+  --mark-bg-color: #{$markBgDark};
+  --code-block-bg: #{$codeBlockBgDark};
+  --code-block-border: transparent;
+  --code-line-mark-bg: #{$codeLineMarkBgDark};
+
+  img {
+    filter: brightness(0.9);
+    background-color: $codeBgDark;
+  }
+  // Shiki 双主题输出：深色模式取 --shiki-dark
+  .shiki,
+  .shiki span {
+    color: var(--shiki-dark);
+  }
+}
+
+// 主题类名挂在 <html> 上，由 layout 头部内联脚本在首帧前设置，避免闪烁
+:root {
+  @include light-theme;
+}
+:root.dark-mode {
+  @include dark-theme;
+}
+// 未手动选择（或禁用 JS）时跟随系统
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-mode) {
+    @include dark-theme;
+  }
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  margin-top: 40px;
+  margin-bottom: 16px;
+}
+h2 {
+  font-size: 25px;
+  margin-top: 50px;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+h4 {
+  font-size: 16px;
+}
+
+h5 {
+  font-size: 14px;
+}
+
+h6 {
+  font-size: 14px;
+}
+.main-content {
+  max-width: 720px;
+  margin: 0 auto;
+}
+// 始终为滚动条预留位置：长页面（有滚动条）和短页面（没有滚动条）之间切换时，内容不会左右移动。
+// macOS 默认的悬浮滚动条不占宽度，不受影响
+html {
+  scrollbar-gutter: stable;
+}
+body {
+  background-color: var(--bkg-color);
+  color: var(--text-color);
+}
+a {
+  color: var(--link-color);
+  &:hover,
+  &:active {
+    color: var(--link-active-color);
+  }
+}
+p {
+  margin: 27px 0;
+  line-height: 30px;
+}
+
+// 内联 SVG 图标（scripts/icons.js），尺寸跟随 font-size，颜色跟随文字
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  fill: currentColor;
+}

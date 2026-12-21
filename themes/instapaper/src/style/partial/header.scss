@@ -1,0 +1,66 @@
+.page-header {
+  padding: 20px;
+  font-size: 17px;
+  padding-bottom: 60px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  nav {
+    position: relative;
+  }
+  .router-list {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+  }
+  .nav-item {
+    margin: 17px;
+    font-weight: 600;
+    a {
+      transition: all 0.35s ease-in-out;
+    }
+  }
+  .mode-switch {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    .icon {
+      font-size: 22px;
+    }
+  }
+  .social-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+    li {
+      height: 30px;
+      line-height: 30px;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+    a {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+    .icon {
+      font-size: 24px;
+      // 只过渡颜色：transition: all 会把首帧的尺寸变化也做成动画
+      transition: color 0.35s ease-in-out;
+    }
+    .icon-github,
+    .icon-mail {
+      font-size: 26px;
+    }
+    .social-text {
+      font-size: 14px;
+    }
+  }
+}
