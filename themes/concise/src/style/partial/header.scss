@@ -48,24 +48,25 @@
   .mode-switch {
     right: 56px;
   }
-  // 搜索面板：覆盖层，从顶部滑出，宽屏居中、窄屏贴边
+  // 搜索面板：覆盖层，贴着导航栏下方展开，宽屏居中、窄屏贴边
   .search-panel {
     position: fixed;
-    top: 0;
+    top: 64px;
     left: 0;
     right: 0;
     z-index: 200;
-    padding: 24px 20px;
+    padding: 16px 20px;
     box-sizing: border-box;
     background: var(--bkg-color);
     border-bottom: 1px solid var(--border-color);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-    transform: translateY(-100%);
+    transform: translateY(-12px);
     opacity: 0;
     transition: transform 0.25s ease, opacity 0.25s ease;
     pointer-events: none;
     max-width: 720px;
     margin: 0 auto;
+    &.is-open {
       transform: translateY(0);
       opacity: 1;
       pointer-events: auto;
