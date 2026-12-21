@@ -1,5 +1,5 @@
 -
-  // 列表页封面：置顶通栏 16:9 大图，标题与摘要在下方，不再绝对定位遮挡
+  // 默认左文右图布局：封面在右侧固定缩略图位，文字在左侧并排，不遮挡标题
   const thumbTemplate = theme.thumbnail && theme.thumbnail.url;
   const thumbUrl = (src, width) => thumbTemplate.replace(/\{url\}/g, src).replace(/\{width\}/g, width);
   const defaultCover = url_for('images/default-cover.svg');
@@ -10,16 +10,18 @@ ul.article-list
       .img-wrapper
         if thumbTemplate
           img(
-            src=thumbUrl(cover, 640),
+            src=thumbUrl(cover, 320),
             srcset=[320, 480, 640].map((w) => `${thumbUrl(cover, w)} ${w}w`).join(', '),
-            sizes='(max-width: 540px) 100vw, 720px',
+            sizes='160px',
             alt=_post.title || '封面图',
+            width='160',
+            height='90',
             loading='lazy',
             decoding='async'
           )
         else
-          img(src=cover, alt=_post.title || '封面图', loading='lazy', decoding='async')
-      div
+          img(src=cover, alt=_post.title || '封面图', width='160', height='90', loading='lazy', decoding='async')
+      .article-body
         a.article-title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title|| '无标题' }
-      .article-preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
-      .article-time #{ time(_post.date, 'YYYY-MM-DD') }
+        .article-preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
+        .article-time #{ time(_post.date, 'YYYY-MM-DD') }

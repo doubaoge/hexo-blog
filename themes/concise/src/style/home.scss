@@ -4,10 +4,16 @@
 }
 .article-list {
   .article-list-item {
-    padding: 22px 0 24px;
+    display: flex;
+    gap: 16px;
+    padding: 22px 0;
     border-bottom: 1px solid #ececec;
     border-color: var(--border-color);
-    position: relative;
+    align-items: flex-start;
+  }
+  .article-body {
+    flex: 1;
+    min-width: 0;
   }
   .article-title {
     display: block;
@@ -18,7 +24,7 @@
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
-    margin: 14px 0 12px;
+    margin-bottom: 12px;
   }
   .article-preview {
     margin-bottom: 2px;
@@ -34,14 +40,13 @@
     display: flex;
     align-items: center;
   }
-  // 封面置顶通栏大图：16:9，不再绝对定位遮挡标题
+  // 右侧固定缩略图：16:9，与文字并排，不遮挡
   .img-wrapper {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: 10px;
+    flex-shrink: 0;
+    width: 160px;
+    height: 90px;
+    border-radius: 8px;
     overflow: hidden;
-    opacity: 1;
     img {
       display: block;
       width: 100%;
