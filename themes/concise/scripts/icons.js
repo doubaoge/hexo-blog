@@ -24,8 +24,7 @@ const ICONS = {
 hexo.extend.helper.register('icon', function (name) {
   const d = ICONS[name];
   if (!d) return '';
-  // 搜索图标单独放大到 24px、加粗描边；其余图标保持 20px
+  // 搜索图标单独放大到 24px；其余图标保持 20px
   const size = name === 'search' ? 24 : 20;
-  const stroke = name === 'search' ? ' stroke-width="48" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"' : '';
-  return `<svg class="icon icon-${name}" width="${size}" height="${size}" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"${stroke}><path d="${d}"/></svg>`;
+  return `<svg class="icon icon-${name}" width="${size}" height="${size}" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
 });
