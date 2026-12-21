@@ -36,11 +36,12 @@
       font-size: 20px;
     }
   }
-  .mode-switch {
-    right: 52px;
-  }
+  // 两个按钮紧挨在右上角：搜索贴最右，日夜切换排在它左边
   .search-toggle {
     right: 20px;
+  }
+  .mode-switch {
+    right: 56px;
   }
   // 搜索面板：覆盖层，从顶部滑出，宽屏居中、窄屏贴边
   .search-panel {
