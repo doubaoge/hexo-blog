@@ -1,5 +1,6 @@
 header.page-header
   nav
+    a.site-logo(href=url_for('/'), aria-label='回到首页') #{ config.author || '拾光小栈' }
     ul.router-list
       li.nav-item
         a(href=url_for('/')) 主页
