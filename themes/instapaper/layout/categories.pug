@@ -1,0 +1,8 @@
+section.categories-page.main-container
+  if site.categories && site.categories.length
+    ul.tag-cloud
+      each category in site.categories.data
+        li.tag-cloud-item
+          a(href=url_for(category.path)) ##{ category.name }
+  else
+    .tags-empty 暂无分类。
