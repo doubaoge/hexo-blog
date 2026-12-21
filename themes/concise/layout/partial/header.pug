@@ -11,13 +11,14 @@ header.page-header
         a(href=url_for('tags/')) 标签
       li.nav-item
         a(href=url_for('friends/')) 友链
-    //- 日夜切换与搜索并排紧挨在右上角，与菜单文字同一水平线
+    //- 日夜切换与搜索并排紧挨在导航栏右端，与菜单文字同一水平线
     //- 日夜切换：浅色模式显示月亮，深色模式显示太阳；图标由 dark.js 随主题同步替换
     button.mode-switch(type='button', aria-label='切换深色模式', title='切换深色模式')
       != icon('DarkTheme')
     button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
       != icon('search')
   div.search-panel(role='dialog', aria-label='站内搜索')
+    span.search-arrow(aria-hidden='true')
     .search-box
       input.search-input(type='search', placeholder='搜索标题、分类、标签、正文…', aria-label='搜索关键词', autocomplete='off')
       span.search-hint 输入关键词，搜索标题、分类、标签和正文

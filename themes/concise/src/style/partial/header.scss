@@ -7,6 +7,9 @@
   box-sizing: border-box;
   nav {
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .router-list {
     display: flex;
@@ -41,11 +44,13 @@
       font-size: 20px;
     }
   }
-  // 两个按钮紧挨在右上角：搜索贴最右，日夜切换排在它左边
+  // 两个按钮归位导航栏右端：搜索贴最右，日夜切换排在它左边，与菜单文字垂直居中
   .search-toggle {
+    position: absolute;
     right: 20px;
   }
   .mode-switch {
+    position: absolute;
     right: 56px;
   }
   // 搜索面板：覆盖层，贴着导航栏下方展开，宽屏居中、窄屏贴边
@@ -66,6 +71,18 @@
     pointer-events: none;
     max-width: 720px;
     margin: 0 auto;
+    // 顶部三角箭头：正对右侧搜索图标（距右边 28px，与按钮中心对齐）
+    .search-arrow {
+      position: absolute;
+      top: -8px;
+      right: 28px;
+      width: 16px;
+      height: 16px;
+      background: var(--bkg-color);
+      border-left: 1px solid var(--border-color);
+      border-top: 1px solid var(--border-color);
+      transform: rotate(45deg);
+    }
     &.is-open {
       transform: translateY(0);
       opacity: 1;
