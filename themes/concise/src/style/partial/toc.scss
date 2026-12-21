@@ -51,8 +51,10 @@
       display: block;
       position: fixed;
       top: 140px;
-      left: calc(50% + 448px);
-      width: 220px;
+      // 贴视口右侧留 20px 边距；目录宽 180px，宽屏下与正文拉开间距，窄宽屏也不裁切
+      right: 20px;
+      left: auto;
+      width: 180px;
       max-height: calc(100vh - 200px);
       overflow-y: auto;
       scrollbar-width: thin;
