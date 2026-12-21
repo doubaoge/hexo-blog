@@ -9,13 +9,15 @@
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto;
   }
   .router-list {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: row;
+    flex: 1;
   }
   .nav-item {
     margin: 17px;
@@ -24,7 +26,7 @@
       transition: all 0.35s ease-in-out;
     }
   }
-  // 两个按钮并入导航菜单行，排在最后一个菜单项右侧，与菜单文字同基线、同位置
+  // 两个按钮排在菜单行最右侧，右缘与下方内容板块对齐
   .mode-switch,
   .search-toggle {
     display: flex;
@@ -38,6 +40,9 @@
     background: none;
     color: inherit;
     cursor: pointer;
+    &.search-toggle {
+      margin-right: 0;
+    }
     .icon {
       width: 20px;
       height: 20px;
