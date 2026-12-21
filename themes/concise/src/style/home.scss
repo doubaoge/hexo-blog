@@ -56,19 +56,13 @@
     .article-tags {
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 10px;
       a {
-        display: inline-block;
-        padding: 1px 8px;
-        border: 1px solid var(--border-color);
-        border-radius: 999px;
-        font-size: 12px;
         color: var(--text-second-color);
-        transition: all 0.2s ease;
+        font-size: 13px;
+        transition: color 0.2s ease;
         &:hover {
-          color: var(--bkg-color);
-          background: var(--switch-bg-color);
-          border-color: var(--switch-bg-color);
+          color: var(--link-active-color);
         }
       }
     }
