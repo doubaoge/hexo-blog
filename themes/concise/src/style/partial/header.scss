@@ -26,12 +26,11 @@
       transition: all 0.35s ease-in-out;
     }
   }
-  // 两个按钮定位到板块右上角（红框位），右缘与下方 900px 内容板块对齐
+  // 两个按钮定位到板块右上角（红框位），相对整个 header 定位，右缘与下方 900px 内容板块对齐
   .mode-switch,
   .search-toggle {
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -49,10 +48,10 @@
     }
   }
   .search-toggle {
-    right: 0;
+    right: max(20px, calc((100% - 900px) / 2));
   }
   .mode-switch {
-    right: 42px;
+    right: calc(max(20px, calc((100% - 900px) / 2)) + 42px);
   }
   // 搜索面板：覆盖层，贴着导航栏下方展开，宽屏居中、窄屏贴边
   .search-panel {
