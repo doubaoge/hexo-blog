@@ -56,11 +56,11 @@
   // 搜索面板：覆盖层，贴着导航栏下方展开，宽屏居中、窄屏贴边
   .search-panel {
     position: fixed;
-    top: 64px;
+    top: 56px;
     left: 0;
     right: 0;
     z-index: 200;
-    padding: 16px 20px;
+    padding: 10px 20px;
     box-sizing: border-box;
     background: var(--bkg-color);
     border-bottom: 1px solid var(--border-color);
@@ -91,12 +91,12 @@
     .search-box {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 5px;
     }
     .search-input {
       width: 100%;
       box-sizing: border-box;
-      padding: 12px 16px;
+      padding: 9px 14px;
       font-size: 1.0625rem;
       color: var(--text-color);
       background: var(--img-bg-color);
@@ -113,7 +113,7 @@
       padding: 0 4px;
     }
     .search-results {
-      margin-top: 12px;
+      margin-top: 8px;
       max-height: 50vh;
       overflow-y: auto;
       scrollbar-width: thin;
