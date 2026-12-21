@@ -14,6 +14,7 @@
   .router-list {
     display: flex;
     justify-content: center;
+    align-items: center;
     flex-direction: row;
   }
   .nav-item {
@@ -23,16 +24,15 @@
       transition: all 0.35s ease-in-out;
     }
   }
+  // 两个按钮并入导航菜单行，排在最后一个菜单项右侧，与菜单文字同基线、同位置
   .mode-switch,
   .search-toggle {
-    position: absolute;
-    top: 0;
-    bottom: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 36px;
     height: 36px;
+    margin: 0 6px;
     padding: 0;
     border: 0;
     background: none;
@@ -43,15 +43,6 @@
       height: 20px;
       font-size: 20px;
     }
-  }
-  // 两个按钮归位导航栏右端：搜索贴最右，日夜切换排在它左边，与菜单文字垂直居中
-  .search-toggle {
-    position: absolute;
-    right: 20px;
-  }
-  .mode-switch {
-    position: absolute;
-    right: 56px;
   }
   // 搜索面板：覆盖层，贴着导航栏下方展开，宽屏居中、窄屏贴边
   .search-panel {
