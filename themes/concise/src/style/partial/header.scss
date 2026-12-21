@@ -13,13 +13,13 @@
     max-width: 900px;
     margin: 0 auto;
   }
-  // 左侧 LOGO 文字：链接回首页，颜色跟随主题，兼容日夜模式
+  // 左侧 LOGO 文字：链接回首页，颜色跟随主题，兼容日夜模式；字号比菜单大形成层次
   .site-logo {
     position: absolute;
     left: 0;
     display: flex;
     align-items: center;
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 700;
     color: var(--text-title-color);
     text-decoration: none;
