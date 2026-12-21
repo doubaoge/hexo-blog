@@ -274,9 +274,9 @@ function localSize (urlPath) {
     const file = localFile(urlPath);
     const result = file && readLocalSize(file);
     if (result && result.width && result.height) size = { width: result.width, height: result.height };
-    else hexo.log.warn(`[instapaper] 读取不到图片尺寸：${label}`);
+    else hexo.log.warn(`[concise] 读取不到图片尺寸：${label}`);
   } catch (err) {
-    hexo.log.warn(`[instapaper] 读取图片尺寸失败：${label}（${err.message}）`);
+    hexo.log.warn(`[concise] 读取图片尺寸失败：${label}（${err.message}）`);
   }
   localSizes.set(urlPath, size);
   return size;
@@ -295,10 +295,10 @@ function ensureRemote (url) {
             store[url] = { width: size.width, height: size.height };
             dirty = true;
           } else {
-            hexo.log.warn(`[instapaper] 读取不到图片尺寸：${url}`);
+            hexo.log.warn(`[concise] 读取不到图片尺寸：${url}`);
           }
         })
-        .catch((err) => hexo.log.warn(`[instapaper] 读取图片尺寸失败：${url}（${err.message}）`))
+        .catch((err) => hexo.log.warn(`[concise] 读取图片尺寸失败：${url}（${err.message}）`))
         .finally(() => pending.delete(url)),
     );
   }

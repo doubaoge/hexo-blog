@@ -1,7 +1,7 @@
 {
-  "name": "hexo-theme-instapaper",
+  "name": "hexo-theme-concise",
   "version": "1.0.0",
-  "description": "仿 instapaper 的一款极简 Hexo 主题",
+  "description": "简洁的一款极简 Hexo 主题",
   "type": "module",
   "scripts": {
     "dev": "node build/esbuild.js dev",
@@ -15,14 +15,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/techmovie/hexo-theme-instapaper.git"
+    "url": "git+https://github.com/doubaoge/hexo-blog.git"
   },
-  "author": "",
+  "author": "doubaoge",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/techmovie/hexo-theme-instapaper/issues"
+    "url": "https://github.com/doubaoge/hexo-blog/issues"
   },
-  "homepage": "https://github.com/techmovie/hexo-theme-instapaper#readme",
+  "homepage": "https://github.com/doubaoge/hexo-blog#readme",
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
@@ -63,7 +63,7 @@
   "keywords": [
     "hexo",
     "hexo-theme",
-    "instapaper"
+    "concise"
   ],
   "engines": {
     "node": ">=22.22"

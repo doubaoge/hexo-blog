@@ -63,7 +63,7 @@ function resolveLang (lang) {
   if (PLAIN_LANGS.has(name)) return 'text';
   const id = state.aliases.get(name);
   if (!id) {
-    hexo.log.warn(`[instapaper] Shiki 不支持语言 "${lang}"，按纯文本输出`);
+    hexo.log.warn(`[concise] Shiki 不支持语言 "${lang}"，按纯文本输出`);
     return 'text';
   }
   if (!state.loaded.has(id)) {
@@ -109,6 +109,6 @@ if (hexo.config.syntax_highlighter === 'shiki') {
     require.resolve('shiki');
     hexo.extend.highlight.register('shiki', shikiHighlight);
   } catch {
-    hexo.log.error('[instapaper] syntax_highlighter 设为了 shiki，但没有找到 shiki，请在博客目录执行 npm install shiki');
+    hexo.log.error('[concise] syntax_highlighter 设为了 shiki，但没有找到 shiki，请在博客目录执行 npm install shiki');
   }
 }
