@@ -81,11 +81,13 @@
     pointer-events: none;
     max-width: 900px;
     margin: 0 auto;
-    // 顶部三角箭头：正对右侧搜索图标中心（按钮 right:0、宽 36px，中心距右缘 18px；箭头宽 16px，中心对齐则 right: 10px）
+    // 顶部三角箭头：中心对齐右侧搜索图标中心。
+    // 按钮 right:max(20px,calc((100% - 900px)/2))、宽 40px，图标中心距按钮右缘 20px；
+    // 箭头 16×16 旋转 45° 后投影宽约 24px，中心相对投影右缘左移 12px，故 right: 按钮右缘距面板右缘 + 20 - 12。
     .search-arrow {
       position: absolute;
       top: -8px;
-      right: 10px;
+      right: calc(20px + 20px - 12px);
       width: 16px;
       height: 16px;
       background: var(--bkg-color);

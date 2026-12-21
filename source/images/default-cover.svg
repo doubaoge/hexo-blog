@@ -1,20 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="文章封面">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 288" role="img" aria-label="默认封面：合上的笔记本与笔">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#395b64"/>
-      <stop offset="1" stop-color="#1f3a41"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef3f7"/>
+      <stop offset="1" stop-color="#dde7ee"/>
     </linearGradient>
-    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aaee8"/>
+      <stop offset="1" stop-color="#3f8fc9"/>
     </linearGradient>
   </defs>
-  <rect width="640" height="360" fill="url(#bg)"/>
-  <circle cx="512" cy="96" r="120" fill="url(#glow)"/>
-  <circle cx="120" cy="288" r="80" fill="#ffffff" opacity=".06"/>
-  <g fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="120" y="120" width="150" height="110" rx="16"/>
-    <path d="M150 155h90M150 185h90M150 215h54"/>
-    <path d="M360 150l70 36-70 36z"/>
+
+  <!-- 背景 -->
+  <rect width="440" height="288" fill="url(#bg)"/>
+  <circle cx="60" cy="56" r="11" fill="#cbdce7" opacity="0.7"/>
+  <circle cx="396" cy="232" r="15" fill="#cbdce7" opacity="0.6"/>
+  <circle cx="376" cy="50" r="6" fill="#b9cfe0" opacity="0.7"/>
+
+  <!-- 合上的笔记本（正面略倾斜） -->
+  <g transform="rotate(-5 190 150)">
+    <!-- 书页侧边阴影 -->
+    <rect x="124" y="92" width="158" height="126" rx="14" fill="#c3d2dc" opacity="0.5"/>
+    <!-- 书脊 -->
+    <rect x="116" y="84" width="22" height="126" rx="14" fill="#2f6f9e"/>
+    <!-- 封面 -->
+    <rect x="124" y="84" width="158" height="126" rx="14" fill="url(#cover)"/>
+    <!-- 封面装饰线 -->
+    <rect x="152" y="112" width="78" height="8" rx="4" fill="#ffffff" opacity="0.35"/>
+    <rect x="152" y="132" width="58" height="6" rx="3" fill="#ffffff" opacity="0.25"/>
+    <!-- 橡皮筋 -->
+    <rect x="262" y="84" width="10" height="126" fill="#2f6f9e" opacity="0.85"/>
+    <!-- 书签 -->
+    <path d="M150 210 L150 232 L162 222 L174 232 L174 210 Z" fill="#e07b54"/>
+  </g>
+
+  <!-- 斜放的笔，搭在笔记本封面上 -->
+  <g transform="rotate(34 300 168)">
+    <!-- 笔杆 -->
+    <rect x="272" y="160" width="102" height="17" rx="8.5" fill="#333f49"/>
+    <!-- 笔握 -->
+    <rect x="250" y="160" width="26" height="17" rx="8.5" fill="#5aaee8"/>
+    <!-- 笔尖 -->
+    <path d="M250 160 L230 168.5 L250 177 Z" fill="#333f49"/>
+    <!-- 笔夹 -->
+    <rect x="334" y="156" width="28" height="5" rx="2.5" fill="#6f7d88"/>
+    <!-- 高光 -->
+    <rect x="278" y="163" width="86" height="4" rx="2" fill="#ffffff" opacity="0.25"/>
   </g>
 </svg>
