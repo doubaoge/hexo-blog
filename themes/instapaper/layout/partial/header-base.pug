@@ -52,6 +52,8 @@ head
       if (href) link.setAttribute('href', href);
     })();
   link(rel='stylesheet', href=versioned_url('style/index.css'))
+  //- 自定义站点字体（外链 woff2），覆盖全站正文衬线字体
+  style!= `@font-face{font-family:'Custom Blog Font';font-style:normal;font-weight:400;font-display:swap;src:url('https://p3-luna.douyinpic.com/img/tos-cn-i-b829550vbb/cc51176adfcf49fbafca3cb5af02ae4d~tplv-b829550vbb-image.image') format('woff2')}`
   //- Noto Serif 只覆盖拉丁字符（中文走系统衬线字体），自托管在主题 source/fonts/ 下，
   //- 不再依赖 Google Fonts。unicode-range 保证只有页面用到对应字符时才下载
   -
