@@ -22,7 +22,7 @@
   }
   .mode-switch {
     position: absolute;
-    right: 20px;
+    right: 56px;
     top: 50%;
     transform: translateY(-50%);
     padding: 0;
@@ -33,6 +33,94 @@
     // 圆形扩散动画期间，根元素裁切到圆形内，避免内容被盖出白边
     .icon {
       font-size: 22px;
+    }
+  }
+  .search-toggle {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    .icon {
+      font-size: 22px;
+    }
+  }
+  // 搜索面板：覆盖层，从顶部滑出，宽屏居中、窄屏贴边
+  .search-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    padding: 24px 20px;
+    box-sizing: border-box;
+    background: var(--bkg-color);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    pointer-events: none;
+    max-width: 720px;
+    margin: 0 auto;
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 16px;
+      font-size: 1.0625rem;
+      color: var(--text-color);
+      background: var(--img-bg-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      outline: none;
+      &:focus {
+        border-color: var(--link-active-color);
+      }
+    }
+    .search-hint {
+      font-size: 0.8125rem;
+      color: var(--text-second-color);
+      padding: 0 4px;
+    }
+    .search-results {
+      margin-top: 12px;
+      max-height: 50vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      li {
+        border-bottom: 1px solid var(--border-color);
+        &:last-child {
+          border-bottom: 0;
+        }
+      }
+      a {
+        display: block;
+        padding: 12px 4px;
+      }
+      .search-title {
+        display: block;
+        font-size: 1.0625rem;
+        color: var(--text-title-color);
+        line-height: 1.5;
+      }
+      .search-meta {
+        margin-top: 4px;
+        font-size: 0.8125rem;
+        color: var(--text-second-color);
+      }
     }
   }
   .social-list {
@@ -64,4 +152,7 @@
       font-size: 14px;
     }
   }
+}
+body.search-open {
+  overflow: hidden;
 }
