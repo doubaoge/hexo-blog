@@ -41,11 +41,12 @@
       transition: all 0.35s ease-in-out;
     }
   }
-  // 搜索按钮定位到板块右上角（红框位），相对整个 header 定位，垂直居中对齐菜单文字
+  // 搜索按钮定位到板块右上角（红框位），与 LOGO 同属导航行、相对 nav 绝对定位，垂直居中对齐菜单文字
   .search-toggle {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
+    right: max(20px, calc((100% - 900px) / 2));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -61,9 +62,6 @@
       height: 24px;
       font-size: 24px;
     }
-  }
-  .search-toggle {
-    right: max(20px, calc((100% - 900px) / 2));
   }
   // 搜索面板：覆盖层，贴着导航栏下方展开，宽屏居中、窄屏贴边
   .search-panel {
