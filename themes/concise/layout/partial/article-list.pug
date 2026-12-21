@@ -9,6 +9,16 @@ ul.article-list
     - const cover = _post.featured_image ? url_for(_post.featured_image) : defaultCover;
     - const tags = (_post.tags && _post.tags.toArray()) || [];
     li.article-list-item
+      .article-body
+        a.article-title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title|| '无标题' }
+        .article-preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
+        .article-meta
+          span.article-author #{ author }
+          span.article-time #{ time(_post.date, 'YYYY-MM-DD') }
+          if tags.length
+            .article-tags
+              each tag in tags.slice(0, 3)
+                a(href=url_for(tag.path), rel='tag') ##{ tag.name }
       .img-wrapper
         if thumbTemplate
           img(
@@ -23,13 +33,3 @@ ul.article-list
           )
         else
           img(src=cover, alt=_post.title || '封面图', width='160', height='90', loading='lazy', decoding='async')
-      .article-body
-        a.article-title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title|| '无标题' }
-        .article-preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
-        .article-meta
-          span.article-author #{ author }
-          span.article-time #{ time(_post.date, 'YYYY-MM-DD') }
-          if tags.length
-            .article-tags
-              each tag in tags.slice(0, 3)
-                a(href=url_for(tag.path), rel='tag') ##{ tag.name }
