@@ -67,11 +67,11 @@
       }
     }
   }
-  // 右侧固定缩略图：16:9，与文字并排，不遮挡
+  // 右侧固定缩略图：与文字并排，不遮挡
   .img-wrapper {
     flex-shrink: 0;
     width: 220px;
-    height: 124px;
+    height: 144px;
     border-radius: 8px;
     overflow: hidden;
     img {
