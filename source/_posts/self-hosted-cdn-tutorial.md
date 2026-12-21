@@ -21,6 +21,33 @@ tags:
 
 一句话：**让用户就近拿文件，少跑远路，图片网页加载更快，还能给源站减负省带宽。**
 
+## 架构示意图
+
+下面这张图看清三者关系：用户先问 CDN 节点，节点有缓存就直接发；没有才回源站取一份存下。
+
+```text
+                         ┌─────────────────────────────┐
+                         │          用户（浏览器）        │
+                         └──────────────┬──────────────┘
+                                        │ 请求静态资源（图片/CSS/JS）
+                                        ▼
+                         ┌─────────────────────────────┐
+                         │      CDN 边缘节点（Nginx）     │
+                         │  缓存目录：/var/cache/nginx/cdn │
+                         │  ┌───────────────────────┐  │
+                         │  │ 有缓存？ → 直接返回 HIT │  │
+                         │  └───────────────────────┘  │
+                         └──────────────┬──────────────┘
+                                        │ 未命中 MISS，才回源站拉取
+                                        ▼
+                         ┌─────────────────────────────┐
+                         │          源站服务器           │
+                         │  存放原始文件 / 网站程序        │
+                         └─────────────────────────────┘
+```
+
+多节点时，就是在不同地区各放一个上面的「CDN 边缘节点」，用户被调度到最近的那一台。
+
 ## 你需要准备什么
 
 - 一台（或多台）VPS / 云主机，装好 Linux（Ubuntu / Debian 为例）
@@ -164,6 +191,80 @@ sudo systemctl reload nginx
 4. 每个节点独立缓存自己那一份，互不影响。
 
 新增节点只装 Nginx、贴配置、解析域名，没有额外复杂度。
+
+## 进阶：精细化缓存策略
+
+### 按文件后缀区分缓存时长
+
+不是所有文件都该缓存 24 小时。常见做法：图片 / 字体缓存久一点，HTML 和接口不缓存。在站点 `server` 块里按后缀拆分 `location`：
+
+```nginx
+server {
+    listen 80;
+    server_name cdn.yourdomain.com;
+
+    # 静态资源：缓存 7 天
+    location ~* \.(jpg|jpeg|png|gif|webp|svg|woff2?|ttf|eot)$ {
+        proxy_cache cdn_cache;
+        proxy_cache_valid 200 7d;
+        proxy_pass http://origin.yourdomain.com;
+        proxy_set_header Host origin.yourdomain.com;
+    }
+
+    # CSS / JS：缓存 1 天，更新较频繁
+    location ~* \.(css|js)$ {
+        proxy_cache cdn_cache;
+        proxy_cache_valid 200 1d;
+        proxy_pass http://origin.yourdomain.com;
+        proxy_set_header Host origin.yourdomain.com;
+    }
+
+    # HTML 页面、动态接口：不缓存，永远回源
+    location / {
+        proxy_no_cache 1;
+        proxy_cache_bypass 1;
+        proxy_pass http://origin.yourdomain.com;
+        proxy_set_header Host origin.yourdomain.com;
+    }
+}
+```
+
+### 主动刷新缓存
+
+更新静态资源后想立刻生效，有三种方式：
+
+**1. 清空整台节点缓存（最粗暴，直接有效）**
+
+```bash
+sudo rm -rf /var/cache/nginx/cdn/*
+sudo systemctl reload nginx
+```
+
+**2. 只删某一类目录的缓存**
+
+缓存目录按 `levels=1:2` 分层存放，直接定位文件较麻烦；小站点建议整目录清空，简单可靠。
+
+**3. 用版本号避免刷新缓存**
+
+换图、改 JS 时在文件名后加版本参数，浏览器和节点都会当成新文件：
+
+```html
+<img src="https://cdn.yourdomain.com/upload/a.jpg?v=20261221">
+<link rel="stylesheet" href="https://cdn.yourdomain.com/style.css?v=2">
+```
+
+这样不用清缓存，旧文件留在节点也不影响新文件访问。
+
+### 缓存相关常用参数速查
+
+| 参数 | 作用 |
+| --- | --- |
+| `proxy_cache` | 启用哪个缓存区 |
+| `proxy_cache_valid` | 不同状态码缓存多久 |
+| `proxy_cache_key` | 缓存键，默认按域名 + 路径 |
+| `proxy_cache_lock on` | 防止同一文件并发回源（缓存击穿） |
+| `proxy_cache_use_stale` | 源站异常时用旧缓存兜底 |
+| `proxy_no_cache` / `proxy_cache_bypass` | 不写缓存 / 不走缓存 |
 
 ## 几个新人常踩的坑
 
