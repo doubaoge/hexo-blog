@@ -21,7 +21,32 @@ const applyTheme = (theme: Theme) => {
   const href = highlightThemeLink?.dataset[theme];
   if (highlightThemeLink && href) highlightThemeLink.setAttribute('href', href);
   syncGiscusTheme(theme);
+  syncThemeIcon(theme);
 };
+
+// 浅色模式显示月亮（DarkTheme），深色模式显示太阳（LightTheme）
+const ICON_PATHS: Record<Theme, string> = {
+  light: 'M512 154a358 358 0 0 0 245 621 32 32 0 0 1-22 56 390 390 0 0 1-266 103A392 392 0 0 1 120 542 392 392 0 0 1 382 150a32 32 0 0 1 22 56 358 358 0 0 0 108-52z',
+  dark: 'M512 288a224 224 0 1 0 0 448 224 224 0 0 0 0-448zm0-128a32 32 0 0 1 32 32v64a32 32 0 1 1-64 0v-64a32 32 0 0 1 32-32zm0 768a32 32 0 0 1 32 32v64a32 32 0 1 1-64 0v-64a32 32 0 0 1 32-32zM150 358a32 32 0 0 1 45 0l45 45a32 32 0 1 1-45 45l-45-45a32 32 0 0 1 0-45zm674 308a32 32 0 0 1 45 0l45 45a32 32 0 1 1-45 45l-45-45a32 32 0 0 1 0-45zM150 666a32 32 0 0 1 0-45l45-45a32 32 0 1 1 45 45l-45 45a32 32 0 0 1-45 0zm674-308a32 32 0 0 1 0-45l45-45a32 32 0 1 1 45 45l-45 45a32 32 0 0 1-45 0z',
+};
+
+function syncThemeIcon(theme: Theme) {
+  if (!modeSwitcher) return;
+  const path = ICON_PATHS[theme];
+  let svg = modeSwitcher.querySelector('svg');
+  if (!svg) {
+    svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    modeSwitcher.appendChild(svg);
+  }
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '20');
+  svg.setAttribute('viewBox', '0 0 1024 1024');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  svg.setAttribute('class', `icon icon-${theme === 'dark' ? 'LightTheme' : 'DarkTheme'}`);
+  svg.innerHTML = `<path d="${path}"/>`;
+  modeSwitcher.setAttribute('aria-label', theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+}
 
 // 圆形扩散切换：圆心固定取右上角切换按钮的中心，新主题从该圆形裁切口内扩散展开
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
