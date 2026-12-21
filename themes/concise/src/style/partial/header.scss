@@ -188,3 +188,48 @@
 body.search-open {
   overflow: hidden;
 }
+
+// 返回顶部悬浮按钮：右下角，跟随主题配色，兼容日夜模式
+.back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 32px;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--bkg-color);
+  color: var(--text-title-color);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, color 0.25s ease, background 0.25s ease;
+  pointer-events: none;
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  &:hover {
+    color: var(--link-active-color);
+    border-color: var(--link-active-color);
+  }
+}
+@media screen and (max-width: 540px) {
+  .back-top {
+    right: 16px;
+    bottom: 24px;
+    width: 40px;
+    height: 40px;
+  }
+}

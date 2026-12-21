@@ -1,0 +1,1 @@
+"use strict";(()=>{var btn=document.querySelector(".back-top");if(!btn)return;var THRESHOLD=300;function onScroll(){if(window.scrollY>THRESHOLD){btn.classList.add("is-visible")}else{btn.classList.remove("is-visible")}}window.addEventListener("scroll",onScroll,{passive:true});onScroll();btn.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})})})();

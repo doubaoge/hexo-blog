@@ -24,6 +24,9 @@ header.page-header
       input.search-input(type='search', placeholder='搜索标题、分类、标签、正文…', aria-label='搜索关键词', autocomplete='off')
       span.search-hint 输入关键词，搜索标题、分类、标签和正文
     ul.search-results
+  //- 右下角返回顶部悬浮按钮：滚动超过一定距离显示，点击平滑回顶
+  button.back-top(type='button', aria-label='返回顶部', title='返回顶部')
+    != icon('backTop')
   if is_home() || is_archive() || is_tag() || is_category() || is_current('friends/') || is_current('tags/') || is_current('categories/')
     ul.social-list
       each social in theme.socialList
