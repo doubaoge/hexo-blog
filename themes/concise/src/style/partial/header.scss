@@ -30,6 +30,7 @@
     background: none;
     color: inherit;
     cursor: pointer;
+    // 圆形扩散动画期间，根元素裁切到圆形内，避免内容被盖出白边
     .icon {
       font-size: 22px;
     }
