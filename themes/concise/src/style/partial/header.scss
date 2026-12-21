@@ -41,24 +41,25 @@
       transition: all 0.35s ease-in-out;
     }
   }
-  // 搜索按钮定位到板块右上角（红框位），相对整个 header 定位，右缘与下方 900px 内容板块对齐
+  // 搜索按钮定位到板块右上角（红框位），相对整个 header 定位，垂直居中对齐菜单文字
   .search-toggle {
     position: absolute;
-    top: 20px;
+    top: 50%;
+    transform: translateY(-50%);
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     border: 0;
     background: none;
     color: inherit;
     cursor: pointer;
     .icon {
-      width: 20px;
-      height: 20px;
-      font-size: 20px;
+      width: 24px;
+      height: 24px;
+      font-size: 24px;
     }
   }
   .search-toggle {
