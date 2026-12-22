@@ -10,7 +10,10 @@
     border-radius: 6px;
   }
   .feature-img {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
+  }
+  .feature-img img {
+    border-radius: 12px;
   }
   // 头图在首屏，同样需要占位：否则首帧绘制后头图才加载完，会把正文整体往下推（CLS）
   .feature-img img:not(.img-loaded) {

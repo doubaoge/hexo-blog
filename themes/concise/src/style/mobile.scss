@@ -54,6 +54,15 @@
   .post-page h1 {
     font-size: 28px;
   }
+  .post-card {
+    padding: 20px 18px;
+  }
+  .post-pager {
+    flex-direction: column;
+    div {
+      flex-basis: 100%;
+    }
+  }
   // 论坛风首页：窄屏侧边栏收起为顶部横向导航
   .home-forum {
     flex-direction: column;

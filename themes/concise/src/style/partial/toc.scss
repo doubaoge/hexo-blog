@@ -41,7 +41,7 @@
   }
 }
 
-// 正文宽 720px，两侧各需要约 260px 才放得下侧栏
+// 宽屏：目录作为右侧浮动卡片，随正文滚动吸附
 @media screen and (min-width: 1240px) {
   .post-page {
     .toc-inline {
@@ -49,20 +49,24 @@
     }
     .toc-sidebar {
       display: block;
-      position: fixed;
-      top: 140px;
-      // 贴视口右侧留 20px 边距；目录宽 180px，宽屏下与正文拉开间距，窄宽屏也不裁切
-      right: 250px;
-      left: auto;
-      width: 180px;
-      max-height: calc(100vh - 200px);
+      position: sticky;
+      top: 24px;
+      width: 220px;
+      flex-shrink: 0;
+      max-height: calc(100vh - 48px);
       overflow-y: auto;
       scrollbar-width: thin;
       font-size: 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      background: var(--bkg-color);
+      box-shadow: 0 8px 24px rgba(31, 45, 80, 0.08);
+      padding: 18px 16px;
     }
     .toc-title {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-size: 13px;
+      font-weight: 700;
       letter-spacing: 0.05em;
       color: var(--text-second-color);
     }
