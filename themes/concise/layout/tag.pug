@@ -1,14 +1,10 @@
 section.tag-page.main-container
   -
-    const forumCategories = (site.categories && site.categories.toArray()) || [];
     const posts = page.posts.data;
     const tagName = (page.tag && page.tag.name) || page.tag;
-  - const sidebarCurrent = 'tag'
-  .home-forum
-    include ./partial/home-sidebar.pug
-    .forum-main
-      .page-head
-        h1= tagName
-        .page-head__meta 共 #{ page.posts.length } 篇文章
-      include ./partial/forum-topics.pug
-      include ./partial/home-pager.pug
+  .forum-main
+    .page-head
+      h1= tagName
+      .page-head__meta 共 #{ page.posts.length } 篇文章
+    include ./partial/forum-topics.pug
+    include ./partial/home-pager.pug

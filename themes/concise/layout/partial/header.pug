@@ -1,33 +1,54 @@
-- const hasSidebar = is_home() || is_post() || is_category() || is_tag() || is_archive() || page.layout === 'categories' || page.layout === 'tags' || is_current('friends/');
-header.page-header(class=hasSidebar ? 'home-header' : '')
-  //- 搜索按钮放在 <nav> 内部：与左侧 LOGO 一样用绝对定位挂在导航行上，
-  //- 之前放在 <nav> 外侧时，首页文章列表把它挤到了内容右侧之外，视觉上看不到
-  if !hasSidebar
-    nav
-      a.site-logo(href=url_for('/'), aria-label='回到首页') #{ config.author || '拾光小栈' }
-      ul.router-list
-        li.nav-item
+-
+  // 当前页菜单高亮
+  const navActive = (path) => {
+    if (path === '/') return is_home() ? 'active' : '';
+    return is_current(path) ? 'active' : '';
+  };
+  const author = config.author || '拾光小栈';
+header.site-header
+  //- 顶部公告条
+  .topbar
+    .wrap
+      .topbar__left
+        != icon('brand')
+        span HI，欢迎来到#{author}！
+      .topbar__right
+        a(href=url_for('tags/')) 热门标签
+        a(href=url_for('archives/')) 资源存档
+        a(href=url_for('friends/')) 关于我们
+  //- 白色横排导航
+  .navbar
+    .wrap
+      a.navbar__logo(href=url_for('/'), aria-label='回到首页')
+        span.navbar__mark #{ author.charAt(0) }
+        span.navbar__name #{ author }
+      ul.navbar__menu
+        li(class=navActive('/'))
           a(href=url_for('/')) 主页
-        li.nav-item
+        li(class=navActive('categories/'))
           a(href=url_for('categories/')) 分类
-        li.nav-item
+        li(class=navActive('archives/'))
           a(href=url_for('archives/')) 归档
-        li.nav-item
+        li(class=navActive('tags/'))
           a(href=url_for('tags/')) 标签
-        li.nav-item
+        li(class=navActive('friends/'))
           a(href=url_for('friends/')) 友链
-      button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
-        != icon('search')
+      .navbar__actions
+        button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
+          != icon('search')
+        a.navbar__rss(href=url_for('atom.xml'), aria-label='RSS 订阅', title='RSS 订阅')
+          != icon('rss')
+  //- 搜索弹窗
   div.search-panel(role='dialog', aria-label='站内搜索')
     span.search-arrow(aria-hidden='true')
     .search-box
       input.search-input(type='search', placeholder='搜索标题、分类、标签、正文…', aria-label='搜索关键词', autocomplete='off')
       span.search-hint 输入关键词，搜索标题、分类、标签和正文
     ul.search-results
-  //- 右下角悬浮：日夜切换（浅色月亮/深色太阳，图标由 dark.js 同步）与返回顶部并排
+  //- 右下角悬浮：日夜切换
   button.mode-switch(type='button', aria-label='切换深色模式', title='切换深色模式')
     != icon('DarkTheme')
-  //- 返回顶部悬浮按钮：滚动超过一定距离显示，点击平滑回顶
+  //- 返回顶部
   button.back-top(type='button', aria-label='返回顶部', title='返回顶部')
     != icon('backTop')
   if is_home() || is_archive() || is_tag() || is_category() || is_current('friends/') || is_current('tags/') || is_current('categories/')
@@ -36,7 +57,6 @@ header.page-header(class=hasSidebar ? 'home-header' : '')
         if social.url
           li.social-item
             a(href=social.url, aria-label=social.name, title=social.name)
-              //- 没有对应图标时显示名称文字
               - const svg = icon(social.name);
               if svg
                 != svg

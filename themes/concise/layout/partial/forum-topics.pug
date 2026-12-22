@@ -1,21 +1,43 @@
-//- 共享文章卡片列表：接收 posts（文章数组），单列纵向卡片，右侧封面图
-//- 首页 / 分类 / 标签复用
-.forum-list
-  each _post in posts
+//- 门户文章卡片网格：接收 posts（文章数组），首页 / 分类 / 标签复用
+-
+  const cardGradients = [
+    'linear-gradient(135deg,#3385FF,#7a4fd6)',
+    'linear-gradient(135deg,#20c9a6,#5aa9e6)',
+    'linear-gradient(135deg,#5a7ff5,#9b6ef0)',
+    'linear-gradient(135deg,#f5a623,#ec5a8c)',
+    'linear-gradient(135deg,#8b5cf6,#20c9a6)',
+    'linear-gradient(135deg,#ec5a8c,#e8796a)',
+  ];
+.forum-list.p-grid
+  each _post, i in posts
     - const tags = (_post.tags && _post.tags.toArray()) || [];
     - const cat = _post.categories && _post.categories.toArray()[0];
-    - const cover = _post.featured_image ? url_for(_post.featured_image) : url_for('images/default-cover.svg');
-    article.forum-topic
-      .forum-topic__body
-        .forum-topic__meta
+    - const hasCover = !!_post.featured_image;
+    - const cover = hasCover ? url_for(_post.featured_image) : url_for('images/default-cover.svg');
+    article.p-card
+      a.p-card__cover(href=url_for(_post.path), title=`${_post.title||'无标题'}`)
+        .p-card__bg(style=`background:${cardGradients[i % cardGradients.length]}`)
+        if hasCover
+          img.p-card__img(src=cover, alt=(_post.title || '封面图'), loading='lazy', decoding='async')
+        else
+          .p-card__mockup
+            .p-card__screen
+              b= _post.title || '无标题'
+        if i < 3
+          span.p-card__corner 💎
+        if cat
+          span.p-card__badge= cat.name
+      .p-card__body
+        a.p-card__title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title || '无标题' }
+        .p-card__meta
           if cat
-            a.forum-topic__cat(href=url_for(cat.path))= cat.name
-          .forum-topic__date= time(_post.date, 'YYYY-MM-DD')
-        a.forum-topic__title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title|| '无标题' }
-        .forum-topic__preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
-        if tags.length
-          .forum-topic__tags
-            each tag in tags.slice(0, 4)
-              a(href=url_for(tag.path), rel='tag') ##{ tag.name }
-      a.forum-topic__cover(href=url_for(_post.path), title=`${_post.title||'无标题'}`)
-        img(src=cover, alt=(_post.title || '封面图'), loading='lazy', decoding='async')
+            span.p-card__cat
+              span.p-card__cat-icon 📁
+              = cat.name
+          if tags.length
+            span.p-card__flag= tags[0].name
+        .p-card__foot
+          span.p-card__avatar= (config.author || '拾').charAt(0)
+          span.p-card__author= config.author || '拾光小栈'
+          span.p-card__sp
+            span 🗓 #{ time(_post.date, 'YYYY-MM-DD') }

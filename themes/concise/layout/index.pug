@@ -1,11 +1,90 @@
 section.home-page.main-container
   -
-    // 左侧板块导航：按站点分类聚合，统计每个分类下的文章数
     const forumCategories = (site.categories && site.categories.toArray()) || [];
+    const allTags = (site.tags && site.tags.toArray()) || [];
     const posts = page.posts.data;
-  - const sidebarCurrent = 'home'
-  .home-forum
-    include ./partial/home-sidebar.pug
-    .forum-main
-      include ./partial/forum-topics.pug
-      include ./partial/home-pager.pug
+    const latestPosts = posts.slice(0, 3);
+    const tagCloud = allTags.slice(0, 12);
+    // 快捷入口：前两个真实分类，不足再用热门标签补齐到 6 个
+    const quick = [];
+    forumCategories.forEach((c) => quick.push({ type: 'cat', name: c.name, path: c.path, count: c.posts ? c.posts.length : 0 }));
+    allTags.slice(0, 6 - quick.length).forEach((t) => quick.push({ type: 'tag', name: t.name, path: t.path, count: t.posts ? t.posts.length : 0 }));
+    const gradients = ['q1','q2','q3','q4','q5','q6'];
+  //- 通栏 Banner
+  header.p-banner
+    .p-banner__inner
+      .p-banner__tag SHIGUANG BLOG
+      h1 #{ config.author || '拾光小栈' }
+      p 记录开源工具与运维笔记，把 VPS 运维、CDN 加速、开源工具与脚本实战一篇一篇讲清楚。
+      .p-banner__dots
+        i(class='on')
+        i
+  .wrap
+    //- 彩色分类入口卡
+    .p-quick
+      each q, i in quick
+        a.p-quick__card(class=gradients[i % gradients.length], href=url_for(q.path))
+          .p-quick__icon= q.type === 'cat' ? '🖥' : '🏷'
+          .p-quick__name= q.name
+          .p-quick__go GO ›
+    //- 四列功能卡
+    .p-widgets
+      .p-widget
+        h3.p-widget__title
+          span.p-widget__wi 📁
+          | 分类导航
+        ul.p-cat-list
+          each cat in forumCategories
+            li
+              a(href=url_for(cat.path))
+                span.p-cat-list__name= cat.name
+                span.p-cat-list__count #{ cat.posts ? cat.posts.length : 0 } 篇
+      .p-widget
+        h3.p-widget__title
+          span.p-widget__wi 🏷
+          | 热门标签
+        .p-tags-cloud
+          each tag in tagCloud
+            a(href=url_for(tag.path)) ##{ tag.name }
+      .p-widget
+        h3.p-widget__title
+          span.p-widget__wi 🕐
+          | 最新文章
+        ul.p-timeline
+          each post in latestPosts
+            li
+              a.p-timeline__title(href=url_for(post.path)) #{ post.title || '无标题' }
+              .p-timeline__date= time(post.date, 'YYYY-MM-DD')
+      .p-widget.p-about
+        h3.p-widget__title
+          span.p-widget__wi 👤
+          | 关于本站
+        p.p-about__desc 专注运维教程与开源工具分享，一篇一篇把实操步骤讲清楚。
+        .p-about__stats
+          div
+            b #{ site.posts.length }
+            span 文章
+          div
+            b #{ site.categories.length }
+            span 分类
+          div
+            b #{ site.tags.length }
+            span 标签
+  //- 分隔标题
+  .p-head
+    .p-head__deco
+      span
+      span.b
+      span
+      span.b
+      span
+    h2 最新发布
+    .p-head__line
+  //- 标签切换（静态锚点：全部 / 真实分类）
+  .p-tabs
+    a.p-tabs__item.active(href=url_for('/')) 全部
+    each cat in forumCategories
+      a.p-tabs__item(href=url_for(cat.path)) #{ cat.name }
+  .wrap
+    include ./partial/forum-topics.pug
+    include ./partial/home-pager.pug

@@ -1,10 +1,43 @@
-footer.footer-page
-  div
-    span Powered by
-    a(href='https://hexo.io/') Hexo
-    span | Theme
-    a(href='https://github.com/doubaoge/hexo-blog') concise
-    span |
-    a(href=url_for('atom.xml')) RSS
-    span |
-    a(href=url_for('sitemap.xml')) Sitemap
+-
+  const footerCategories = (site.categories && site.categories.toArray()) || [];
+footer.p-footer
+  .wrap
+    .p-footer__top
+      .p-footer__about
+        h4 #{ config.author || '拾光小栈' }
+        p 专注运维教程与开源工具分享，把每一个实操步骤讲清楚，陪你把服务器、CDN、脚本和工具都玩明白。
+      .p-footer__col
+        h4 快捷导航
+        ul
+          li
+            a(href=url_for('/')) 主页
+          li
+            a(href=url_for('categories/')) 分类
+          li
+            a(href=url_for('archives/')) 归档
+          li
+            a(href=url_for('tags/')) 标签
+          li
+            a(href=url_for('friends/')) 友链
+      .p-footer__col
+        h4 热门分类
+        ul
+          if footerCategories.length
+            each cat in footerCategories
+              li
+                a(href=url_for(cat.path)) #{ cat.name }
+          else
+            li 暂无分类
+      .p-footer__col
+        h4 关于
+        ul
+          li
+            a(href=url_for('friends/')) 友链申请
+          li
+            a(href=url_for('atom.xml')) RSS 订阅
+          li
+            a(href=url_for('sitemap.xml')) 网站地图
+          li
+            a(href='https://hexo.io/') Hexo
+    .p-footer__bottom
+      span © #{ time(Date.now(), 'YYYY') } #{ config.author || '拾光小栈' } · Powered by Hexo · Theme concise

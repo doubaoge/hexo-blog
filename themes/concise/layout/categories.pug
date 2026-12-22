@@ -1,18 +1,13 @@
 section.categories-page.main-container
-  -
-    const forumCategories = (site.categories && site.categories.toArray()) || [];
-  - const sidebarCurrent = 'grid'
-  .home-forum
-    include ./partial/home-sidebar.pug
-    .forum-main
-      .page-head
-        h1 分类
-        .page-head__meta 共 #{ site.categories.length } 个分类
-      if site.categories && site.categories.length
-        .term-cloud
-          each category in site.categories.data
-            a.term-cloud__item(href=url_for(category.path))
-              .term-cloud__name= category.name
-              .term-cloud__count #{ category.posts.length } 篇
-      else
-        .tags-empty 暂无分类。
+  .forum-main
+    .page-head
+      h1 分类
+      .page-head__meta 共 #{ site.categories.length } 个分类
+    if site.categories && site.categories.length
+      .term-cloud
+        each category in site.categories.data
+          a.term-cloud__item(href=url_for(category.path))
+            .term-cloud__name= category.name
+            .term-cloud__count #{ category.posts.length } 篇
+    else
+      .tags-empty 暂无分类。
