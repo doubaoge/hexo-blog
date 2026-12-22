@@ -16,7 +16,7 @@
     align-items: center;
     justify-content: flex-start;
     gap: 28px;
-    max-width: 1200px;
+    max-width: 1680px;
     margin: 0 auto;
   }
   // 左侧 LOGO 文字：链接回首页，颜色跟随主题，兼容日夜模式；字号比菜单大形成层次
@@ -82,7 +82,7 @@
     opacity: 0;
     transition: transform 0.25s ease, opacity 0.25s ease;
     pointer-events: none;
-    max-width: 1200px;
+    max-width: 1680px;
     margin: 0 auto;
     // 顶部三角箭头：left 由 search.js 按搜索按钮中心动态写入，随按钮靠左对齐。
     .search-arrow {
