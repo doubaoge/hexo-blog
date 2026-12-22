@@ -4,34 +4,52 @@ section.home-page.main-container
     const forumCategories = (site.categories && site.categories.toArray()) || [];
   .home-forum
     aside.forum-sidebar
-      nav.home-nav
-        a.site-logo(href=url_for('/'), aria-label='回到首页') #{ config.author || '拾光小栈' }
-        ul.router-list
-          li.nav-item
-            a(href=url_for('/')) 主页
-          li.nav-item
-            a(href=url_for('categories/')) 分类
-          li.nav-item
-            a(href=url_for('archives/')) 归档
-          li.nav-item
-            a(href=url_for('tags/')) 标签
-          li.nav-item
-            a(href=url_for('friends/')) 友链
-        button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
-          != icon('search')
-      .forum-sidebar__intro
-        .forum-sidebar__title 技术分享 · 连接开发者
-        .forum-sidebar__desc 在这里整理实践，记录开源工具与运维笔记
-      if forumCategories.length
-        ul.forum-nav
-          each cat in forumCategories
-            - const count = cat.posts ? cat.posts.length : 0;
-            li.forum-nav__item
-              a.forum-nav__link(href=url_for(cat.path))
-                span.forum-nav__name #{ cat.name }
-                span.forum-nav__count #{ count } 篇
-      .forum-sidebar__footer
-        a.forum-sidebar__more(href=url_for('categories/')) 全部分类 →
+      .brand-head
+        .brand-head__icon
+          != icon('brand')
+        a.brand-head__logo(href=url_for('/'), aria-label='回到首页') #{ config.author || '拾光小栈' }
+        .brand-head__desc 记录开源工具与运维笔记
+      .sidebar-card
+        nav.home-nav
+          ul.router-list
+            li.nav-item(class=is_home() ? 'active' : '')
+              a(href=url_for('/'))
+                != icon('home')
+                span 主页
+            li.nav-item
+              a(href=url_for('categories/'))
+                != icon('grid')
+                span 分类
+            li.nav-item
+              a(href=url_for('archives/'))
+                != icon('archive')
+                span 归档
+            li.nav-item
+              a(href=url_for('tags/'))
+                != icon('tag')
+                span 标签
+            li.nav-item
+              a(href=url_for('friends/'))
+                != icon('friends')
+                span 友链
+        .sidebar-card__divider
+        if forumCategories.length
+          .sidebar-card__group
+            .sidebar-card__group-title 分类
+            ul.forum-nav
+              each cat in forumCategories
+                - const count = cat.posts ? cat.posts.length : 0;
+                li.forum-nav__item
+                  a.forum-nav__link(href=url_for(cat.path))
+                    != icon('folder')
+                    span.forum-nav__name #{ cat.name }
+                    span.forum-nav__count #{ count } 篇
+        .sidebar-card__search
+          button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
+            != icon('search')
+            span.sidebar-card__search-text 搜索文章…
+        .forum-sidebar__footer
+          a.forum-sidebar__more(href=url_for('categories/')) 全部分类 →
     .forum-main
       .forum-list
         each _post in page.posts.data

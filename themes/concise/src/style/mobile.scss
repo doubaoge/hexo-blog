@@ -63,22 +63,15 @@
     width: 100%;
     position: static;
   }
-  .home-nav {
+  .home-nav .router-list {
     flex-direction: row;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 16px;
-    .router-list {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 4px 14px;
-    }
+    gap: 4px 8px;
   }
   .forum-nav {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 12px;
   }
   .forum-nav__link {
     padding: 8px 12px;

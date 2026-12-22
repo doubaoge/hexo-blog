@@ -10,91 +10,124 @@
   align-items: flex-start;
 }
 
-// 左侧板块导航
+// 左侧板块导航：方案 F 渐变品牌头 + 白色上浮卡片
 .forum-sidebar {
   flex-shrink: 0;
-  width: 240px;
+  width: 264px;
   position: sticky;
   top: 24px;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  background: var(--bkg-color);
-  overflow: hidden;
-}
-// 首页顶部导航并入左侧栏：LOGO、菜单、搜索纵向排列
-.home-nav {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 20px 20px 16px;
-  border-bottom: 1px solid var(--border-color);
-  .site-logo {
-    display: flex;
-    align-items: center;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text-title-color);
-    text-decoration: none;
-    transition: color 0.35s ease-in-out;
-    &:hover {
-      color: var(--link-active-color);
-    }
+  gap: 16px;
+}
+// 顶部渐变品牌头
+.brand-head {
+  position: relative;
+  padding: 28px 22px 30px;
+  border-radius: 16px 16px 28px 28px;
+  background: linear-gradient(135deg, #2f6fed 0%, #5a54e8 55%, #7a4fd6 100%);
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 80% at 20% 0%, rgba(255, 255, 255, 0.28), transparent 60%);
+    pointer-events: none;
   }
+}
+.brand-head__icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  .icon {
+    width: 34px;
+    height: 34px;
+    color: #fff;
+  }
+}
+.brand-head__logo {
+  position: relative;
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+  text-decoration: none;
+}
+.brand-head__desc {
+  position: relative;
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+// 白色上浮卡片：菜单 + 分类 + 搜索
+.sidebar-card {
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--bkg-color);
+  box-shadow: 0 8px 24px rgba(31, 45, 80, 0.08);
+}
+.home-nav {
   .router-list {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: 4px;
   }
   .nav-item {
     margin: 0;
-    font-weight: 600;
     a {
-      display: inline-block;
-      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 600;
       color: var(--text-color);
-      transition: color 0.35s ease-in-out;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      .icon {
+        width: 20px;
+        height: 20px;
+        color: var(--text-second-color);
+      }
       &:hover {
+        background: var(--caption-bg-color);
+        color: var(--link-active-color);
+        .icon {
+          color: var(--link-active-color);
+        }
+      }
+    }
+    // 当前页高亮
+    &.active a,
+    a[aria-current='page'] {
+      background: var(--caption-bg-color);
+      color: var(--link-active-color);
+      .icon {
         color: var(--link-active-color);
       }
     }
   }
-  .search-toggle {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--text-title-color);
-    cursor: pointer;
-    .icon {
-      width: 24px;
-      height: 24px;
-      font-size: 24px;
-    }
-  }
 }
-.forum-sidebar__intro {
-  padding: 20px 20px 16px;
-  border-bottom: 1px solid var(--border-color);
+.sidebar-card__divider {
+  height: 1px;
+  margin: 14px 0;
+  background: var(--border-color);
 }
-.forum-sidebar__title {
-  font-size: 15px;
+.sidebar-card__group-title {
+  padding: 0 12px 8px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--text-title-color);
-  margin-bottom: 6px;
-}
-.forum-sidebar__desc {
-  font-size: 13px;
-  line-height: 1.6;
+  letter-spacing: 0.5px;
   color: var(--text-second-color);
 }
 .forum-nav {
-  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 .forum-nav__item {
   list-style: none;
@@ -102,18 +135,26 @@
 .forum-nav__link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 11px 12px;
-  border-radius: 8px;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
   color: var(--text-color);
   transition: background-color 0.2s ease, color 0.2s ease;
+  .icon {
+    width: 20px;
+    height: 20px;
+    color: var(--text-second-color);
+  }
   &:hover {
     background: var(--caption-bg-color);
     color: var(--link-active-color);
+    .icon {
+      color: var(--link-active-color);
+    }
   }
 }
 .forum-nav__name {
+  flex: 1;
   font-size: 14px;
   font-weight: 600;
 }
@@ -121,14 +162,49 @@
   font-size: 12px;
   color: var(--text-second-color);
 }
-.forum-sidebar__footer {
-  padding: 12px 20px 16px;
+.sidebar-card__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--caption-bg-color);
+  .search-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-title-color);
+    cursor: pointer;
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  &:hover {
+    background: var(--img-bg-color);
+  }
 }
-.forum-sidebar__more {
+.sidebar-card__search-text {
   font-size: 13px;
   color: var(--text-second-color);
+}
+.forum-sidebar__footer {
+  padding: 4px 4px 0;
+}
+.forum-sidebar__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--link-active-color);
   &:hover {
-    color: var(--link-active-color);
+    text-decoration: underline;
   }
 }
 
