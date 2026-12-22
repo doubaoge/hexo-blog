@@ -10,7 +10,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    max-width: 900px;
+    max-width: 1200px;
     margin: 0 auto;
   }
   // 左侧 LOGO 文字：链接回首页，颜色跟随主题，兼容日夜模式；字号比菜单大形成层次
@@ -46,7 +46,7 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    right: max(20px, calc((100% - 900px) / 2));
+    right: max(20px, calc((100% - 1200px) / 2));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -79,10 +79,10 @@
     opacity: 0;
     transition: transform 0.25s ease, opacity 0.25s ease;
     pointer-events: none;
-    max-width: 900px;
+    max-width: 1200px;
     margin: 0 auto;
     // 顶部三角箭头：中心对齐右侧搜索图标中心。
-    // 按钮 right:max(20px,calc((100% - 900px)/2))、宽 40px，图标中心距按钮右缘 20px；
+    // 按钮 right:max(20px,calc((100% - 1200px)/2))、宽 40px，图标中心距按钮右缘 20px；
     // 箭头 16×16 旋转 45° 后投影宽约 24px，中心相对投影右缘左移 12px，故 right: 按钮右缘距面板右缘 + 20 - 12。
     .search-arrow {
       position: absolute;

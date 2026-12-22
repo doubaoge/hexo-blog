@@ -1,3 +1,38 @@
 section.home-page.main-container
-  include ./partial/article-list.pug
+  -
+    // 左侧板块导航：按站点分类聚合，统计每个分类下的文章数
+    const forumCategories = (site.categories && site.categories.toArray()) || [];
+  .home-forum
+    aside.forum-sidebar
+      .forum-sidebar__intro
+        .forum-sidebar__title 技术分享 · 连接开发者
+        .forum-sidebar__desc 在这里整理实践，记录开源工具与运维笔记
+      if forumCategories.length
+        ul.forum-nav
+          each cat in forumCategories
+            - const count = cat.posts ? cat.posts.length : 0;
+            li.forum-nav__item
+              a.forum-nav__link(href=url_for(cat.path))
+                span.forum-nav__name #{ cat.name }
+                span.forum-nav__count #{ count } 篇
+      .forum-sidebar__footer
+        a.forum-sidebar__more(href=url_for('categories/')) 全部分类 →
+    .forum-main
+      .forum-list
+        each _post in page.posts.data
+          - const tags = (_post.tags && _post.tags.toArray()) || [];
+          - const cat = _post.categories && _post.categories.toArray()[0];
+          article.forum-topic
+            .forum-topic__body
+              .forum-topic__head
+                if cat
+                  a.forum-topic__cat(href=url_for(cat.path)) ##{ cat.name }
+                a.forum-topic__title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title|| '无标题' }
+              .forum-topic__preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
+              if tags.length
+                .forum-topic__tags
+                  each tag in tags.slice(0, 4)
+                    a(href=url_for(tag.path), rel='tag') ##{ tag.name }
+            .forum-topic__side
+              .forum-topic__date #{ time(_post.date, 'YYYY-MM-DD') }
   include ./partial/home-pager.pug

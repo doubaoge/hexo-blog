@@ -2,13 +2,170 @@
 .main-container {
   position: relative;
 }
+
+// ===== 方案 T：论坛风首页（左侧板块导航 + 右侧主题列表） =====
+.home-forum {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+// 左侧板块导航
+.forum-sidebar {
+  flex-shrink: 0;
+  width: 240px;
+  position: sticky;
+  top: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bkg-color);
+  overflow: hidden;
+}
+.forum-sidebar__intro {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+.forum-sidebar__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-title-color);
+  margin-bottom: 6px;
+}
+.forum-sidebar__desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-second-color);
+}
+.forum-nav {
+  padding: 12px;
+}
+.forum-nav__item {
+  list-style: none;
+}
+.forum-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: var(--text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  &:hover {
+    background: var(--caption-bg-color);
+    color: var(--link-active-color);
+  }
+}
+.forum-nav__name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.forum-nav__count {
+  font-size: 12px;
+  color: var(--text-second-color);
+}
+.forum-sidebar__footer {
+  padding: 12px 20px 16px;
+}
+.forum-sidebar__more {
+  font-size: 13px;
+  color: var(--text-second-color);
+  &:hover {
+    color: var(--link-active-color);
+  }
+}
+
+// 右侧主题列表
+.forum-main {
+  flex: 1;
+  min-width: 0;
+}
+.forum-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.forum-topic {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bkg-color);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    border-color: var(--link-active-color);
+  }
+}
+.forum-topic__body {
+  flex: 1;
+  min-width: 0;
+}
+.forum-topic__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.forum-topic__cat {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--link-active-color);
+  background: var(--caption-bg-color);
+  padding: 2px 10px;
+  border-radius: 6px;
+}
+.forum-topic__title {
+  font-size: $titleSize;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-title-color);
+  transition: color 0.2s ease;
+  &:hover {
+    color: var(--link-active-color);
+  }
+}
+.forum-topic__preview {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-second-color);
+  margin-bottom: 10px;
+}
+.forum-topic__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  a {
+    font-size: 12px;
+    color: var(--text-second-color);
+    transition: color 0.2s ease;
+    &:hover {
+      color: var(--link-active-color);
+    }
+  }
+}
+.forum-topic__side {
+  flex-shrink: 0;
+  width: 80px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-second-color);
+  line-height: 1.6;
+}
+.forum-topic__date {
+  margin-bottom: 4px;
+}
+
+// 分类/标签归档页沿用的左文右图旧列表（首页已替换为论坛风）
 .article-list {
   .article-list-item {
     display: flex;
     gap: 16px;
     padding: 22px 0;
-    border-bottom: 1px solid #ececec;
-    border-color: var(--border-color);
+    border-bottom: 1px solid var(--border-color);
     align-items: flex-start;
   }
   .article-body {
@@ -18,9 +175,9 @@
   .article-title {
     display: block;
     font-weight: 400;
-    font-size: $titleSize;
+    font-size: 1.3125rem;
     width: 100%;
-    line-height: 30px;
+    line-height: 1.875rem;
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
@@ -28,26 +185,25 @@
   }
   .article-preview {
     margin-bottom: 2px;
-    transition: all 200ms ease;
-    font-size: 16px;
-    line-height: 24px;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+    line-height: 1.5rem;
     max-width: 680px;
   }
   .article-time {
     color: var(--text-second-color);
-    font-size: 13px;
+    font-size: 0.8125rem;
     height: 35px;
     display: flex;
     align-items: center;
   }
-  // 底部一行：日期 · 标签（最多 4 个）
   .article-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
     margin-top: 6px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--text-second-color);
     .article-tags {
       display: inline-flex;
@@ -55,7 +211,7 @@
       gap: 10px;
       a {
         color: var(--text-second-color);
-        font-size: 13px;
+        font-size: 0.8125rem;
         transition: color 0.2s ease;
         &:hover {
           color: var(--link-active-color);
@@ -63,7 +219,6 @@
       }
     }
   }
-  // 右侧固定缩略图：与文字并排，不遮挡
   .img-wrapper {
     flex-shrink: 0;
     width: 220px;
@@ -80,6 +235,7 @@
     }
   }
 }
+
 .home-pager {
   height: 60px;
   display: flex;
@@ -87,7 +243,6 @@
   justify-content: center;
   font-size: 16px;
 
-  // 点击区域至少 32×32，手机上不容易点错
   .page-number,
   .extend {
     display: inline-flex;
