@@ -9,16 +9,16 @@
     position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 28px;
     max-width: 1200px;
     margin: 0 auto;
   }
   // 左侧 LOGO 文字：链接回首页，颜色跟随主题，兼容日夜模式；字号比菜单大形成层次
   .site-logo {
-    position: absolute;
-    left: 0;
     display: flex;
     align-items: center;
+    flex-shrink: 0;
     font-size: 20px;
     font-weight: 700;
     color: var(--text-title-color);
@@ -30,23 +30,21 @@
   }
   .router-list {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     flex-direction: row;
   }
   .nav-item {
-    margin: 17px;
+    margin: 17px 17px 17px 0;
     font-weight: 600;
     a {
       transition: all 0.35s ease-in-out;
     }
   }
-  // 搜索按钮定位到板块右上角（红框位），与 LOGO 同属导航行、相对 nav 绝对定位，垂直居中对齐菜单文字
+  // 搜索按钮：跟随导航行靠左排列，垂直居中对齐菜单文字
   .search-toggle {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    right: max(20px, calc((100% - 1200px) / 2));
+    position: relative;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
