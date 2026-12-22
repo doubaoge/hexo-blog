@@ -1,7 +1,8 @@
-header.page-header(class=(is_home() || is_post()) ? 'home-header' : '')
+- const hasSidebar = is_home() || is_post() || is_category() || is_tag() || is_archive() || page.layout === 'categories' || page.layout === 'tags' || is_current('friends/');
+header.page-header(class=hasSidebar ? 'home-header' : '')
   //- 搜索按钮放在 <nav> 内部：与左侧 LOGO 一样用绝对定位挂在导航行上，
   //- 之前放在 <nav> 外侧时，首页文章列表把它挤到了内容右侧之外，视觉上看不到
-  if !(is_home() || is_post())
+  if !hasSidebar
     nav
       a.site-logo(href=url_for('/'), aria-label='回到首页') #{ config.author || '拾光小栈' }
       ul.router-list

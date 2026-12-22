@@ -403,3 +403,124 @@
     color: var(--link-active-color);
   }
 }
+
+// ===== 聚合页通用页头：标题 + 文章数 =====
+.page-head {
+  margin-bottom: 22px;
+
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-title-color);
+  }
+
+  .page-head__meta {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--text-second-color);
+  }
+}
+
+// ===== 分类 / 标签聚合：胶囊卡片云 =====
+.term-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.term-cloud__item {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--bkg-color);
+  box-shadow: 0 8px 24px rgba(31, 45, 80, 0.08);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: var(--link-active-color);
+  }
+
+  .term-cloud__name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-title-color);
+  }
+
+  .term-cloud__count {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--text-second-color);
+  }
+}
+
+// ===== 归档页：按年份分组的行卡片 =====
+.archive-group {
+  margin-bottom: 28px;
+
+  .archive-group__title {
+    display: flex;
+    align-items: center;
+    margin: 0 0 14px;
+    padding-left: 12px;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-title-color);
+    border-left: 3px solid var(--link-active-color);
+  }
+
+  .archive-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .archive-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--bkg-color);
+    transition: border-color 0.2s ease;
+
+    &:hover {
+      border-color: var(--link-active-color);
+    }
+
+    .archive-item__title {
+      flex: 1;
+      min-width: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-title-color);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      &:hover {
+        color: var(--link-active-color);
+      }
+    }
+
+    .archive-item__date {
+      flex-shrink: 0;
+      font-size: 13px;
+      color: var(--text-second-color);
+    }
+  }
+}
+
+.tags-empty,
+.friends-empty {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--text-second-color);
+}

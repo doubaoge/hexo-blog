@@ -1,5 +1,5 @@
-//- 首页 / 文章页共用左侧栏：渐变品牌头 + 搜索 + 菜单 + 分类分组
-//- 依赖局部变量：forumCategories（分类数组）、sidebarActive（主页是否高亮）
+//- 全站共用左侧栏：渐变品牌头 + 搜索 + 菜单 + 分类分组
+//- 依赖局部变量：forumCategories（分类数组）、sidebarCurrent（home/grid/archive/tag/friends/''）
 aside.forum-sidebar
   .brand-head
     .brand-head__icon
@@ -13,23 +13,23 @@ aside.forum-sidebar
   .sidebar-card
     nav.home-nav
       ul.router-list
-        li.nav-item(class=sidebarActive ? 'active' : '')
+        li.nav-item(class=sidebarCurrent === 'home' ? 'active' : '')
           a(href=url_for('/'))
             != icon('home')
             span 主页
-        li.nav-item
+        li.nav-item(class=sidebarCurrent === 'grid' ? 'active' : '')
           a(href=url_for('categories/'))
             != icon('grid')
             span 分类
-        li.nav-item
+        li.nav-item(class=sidebarCurrent === 'archive' ? 'active' : '')
           a(href=url_for('archives/'))
             != icon('archive')
             span 归档
-        li.nav-item
+        li.nav-item(class=sidebarCurrent === 'tag' ? 'active' : '')
           a(href=url_for('tags/'))
             != icon('tag')
             span 标签
-        li.nav-item
+        li.nav-item(class=sidebarCurrent === 'friends' ? 'active' : '')
           a(href=url_for('friends/'))
             != icon('friends')
             span 友链

@@ -1,0 +1,19 @@
+//- 共享文章卡片列表：接收 posts（文章数组），渲染两列卡片网格
+//- 首页 / 分类 / 标签 / 归档复用
+.forum-list
+  each _post in posts
+    - const tags = (_post.tags && _post.tags.toArray()) || [];
+    - const cat = _post.categories && _post.categories.toArray()[0];
+    article.forum-topic
+      .forum-topic__body
+        .forum-topic__head
+          if cat
+            a.forum-topic__cat(href=url_for(cat.path)) ##{ cat.name }
+          a.forum-topic__title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title|| '无标题' }
+        .forum-topic__preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
+        if tags.length
+          .forum-topic__tags
+            each tag in tags.slice(0, 4)
+              a(href=url_for(tag.path), rel='tag') ##{ tag.name }
+      .forum-topic__side
+        .forum-topic__date #{ time(_post.date, 'YYYY-MM-DD') }

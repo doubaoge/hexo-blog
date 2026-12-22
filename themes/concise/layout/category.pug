@@ -1,3 +1,14 @@
-.category-list
-  h2 ##{ page.category }
-  include ./partial/article-list.pug
+section.category-page.main-container
+  -
+    const forumCategories = (site.categories && site.categories.toArray()) || [];
+    const posts = page.posts.data;
+    const catName = (page.category && page.category.name) || page.category;
+  - const sidebarCurrent = 'grid'
+  .home-forum
+    include ./partial/home-sidebar.pug
+    .forum-main
+      .page-head
+        h1= catName
+        .page-head__meta 共 #{ page.posts.length } 篇文章
+      include ./partial/forum-topics.pug
+      include ./partial/home-pager.pug

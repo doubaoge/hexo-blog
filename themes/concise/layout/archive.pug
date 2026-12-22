@@ -1,13 +1,26 @@
-.archive-page
-  - let prevYear = -1;let curYear = 0;
-  each post in page.posts.data
-    -
-      prevYear = curYear;
-      curYear = time(post.date, 'YYYY');
-    if curYear !== prevYear
-      h2 #{ curYear }
-    .article-info
-      .date #{ time(post.date, 'YYYY-MM-DD') }
-      .title
-        a(href=url_for(post.path)) #{ post.title||'无标题' }
-  include ./partial/home-pager.pug
+section.archive-page.main-container
+  -
+    const forumCategories = (site.categories && site.categories.toArray()) || [];
+    // 按年份把文章聚合成分组，便于归档页按年展示
+    const yearMap = {};
+    page.posts.data.forEach((post) => {
+      const year = time(post.date, 'YYYY');
+      (yearMap[year] = yearMap[year] || []).push(post);
+    });
+    const archiveGroups = Object.keys(yearMap).map((year) => ({ year, posts: yearMap[year] }));
+  - const sidebarCurrent = 'archive'
+  .home-forum
+    include ./partial/home-sidebar.pug
+    .forum-main
+      .page-head
+        h1 归档
+        .page-head__meta 共 #{ page.posts.length } 篇文章
+      each group in archiveGroups
+        .archive-group
+          .archive-group__title #{ group.year }
+          .archive-list
+            each post in group.posts
+              .archive-item
+                a.archive-item__title(href=url_for(post.path)) #{ post.title || '无标题' }
+                .archive-item__date #{ time(post.date, 'YYYY-MM-DD') }
+      include ./partial/home-pager.pug

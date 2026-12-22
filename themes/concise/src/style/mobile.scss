@@ -97,4 +97,15 @@
     display: flex;
     gap: 12px;
   }
+  .term-cloud {
+    flex-direction: column;
+  }
+  .archive-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .archive-item__title {
+    white-space: normal;
+  }
 }

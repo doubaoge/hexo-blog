@@ -1,16 +1,25 @@
 section.friends-page.main-container
-  if theme.friends && theme.friends.length
-    ul.friends-grid
-      each friend in theme.friends
-        li.friend-card
-          a.friend-card-link(href=friend.url, target='_blank', rel='noopener nofollow')
-            if friend.logo
-              img.friend-logo(src=friend.logo, alt=friend.name, loading='lazy')
-            else
-              span.friend-logo.friend-logo--placeholder= friend.name.charAt(0)
-            .friend-info
-              .friend-name= friend.name
-              if friend.intro
-                .friend-intro= friend.intro
-  else
-    .friends-empty 暂无友链，欢迎交换链接。
+  -
+    const forumCategories = (site.categories && site.categories.toArray()) || [];
+  - const sidebarCurrent = 'friends'
+  .home-forum
+    include ./partial/home-sidebar.pug
+    .forum-main
+      .page-head
+        h1 友链
+        .page-head__meta 共 #{ theme.friends ? theme.friends.length : 0 } 个链接
+      if theme.friends && theme.friends.length
+        ul.friends-grid
+          each friend in theme.friends
+            li.friend-card
+              a.friend-card-link(href=friend.url, target='_blank', rel='noopener nofollow')
+                if friend.logo
+                  img.friend-logo(src=friend.logo, alt=friend.name, loading='lazy')
+                else
+                  span.friend-logo.friend-logo--placeholder= friend.name.charAt(0)
+                .friend-info
+                  .friend-name= friend.name
+                  if friend.intro
+                    .friend-intro= friend.intro
+      else
+        .friends-empty 暂无友链，欢迎交换链接。

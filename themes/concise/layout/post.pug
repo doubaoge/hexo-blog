@@ -5,7 +5,7 @@ section.post-page
     const featureImage = page.featured_image ? url_for(page.featured_image) : defaultCover;
     const postCat = (page.categories && page.categories.data && page.categories.data[0]) || null;
     const forumCategories = (site.categories && site.categories.toArray()) || [];
-    const sidebarActive = false;
+    const sidebarCurrent = '';
     const tocConfig = theme.toc || {};
     const tocHtml =
       tocConfig.enable !== false && page.toc !== false
