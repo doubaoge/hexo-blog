@@ -12,7 +12,7 @@ section.categories-page.main-container
         .term-cloud
           each category in site.categories.data
             a.term-cloud__item(href=url_for(category.path))
-              .term-cloud__name ##{ category.name }
+              .term-cloud__name= category.name
               .term-cloud__count #{ category.posts.length } 篇
       else
         .tags-empty 暂无分类。

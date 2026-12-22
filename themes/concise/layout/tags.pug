@@ -12,7 +12,7 @@ section.tags-page.main-container
         .term-cloud
           each tag in site.tags.data
             a.term-cloud__item(href=url_for(tag.path))
-              .term-cloud__name ##{ tag.name }
+              .term-cloud__name= tag.name
               .term-cloud__count #{ tag.posts.length } 篇
       else
         .tags-empty 暂无标签。
