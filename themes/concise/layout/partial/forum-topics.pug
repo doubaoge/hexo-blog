@@ -7,11 +7,11 @@
     - const cover = _post.featured_image ? url_for(_post.featured_image) : url_for('images/default-cover.svg');
     article.forum-topic
       .forum-topic__body
-        .forum-topic__head
+        .forum-topic__meta
           if cat
             a.forum-topic__cat(href=url_for(cat.path))= cat.name
-          a.forum-topic__title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title|| '无标题' }
           .forum-topic__date= time(_post.date, 'YYYY-MM-DD')
+        a.forum-topic__title(href=url_for(_post.path), title=`${_post.title||'无标题'}`) #{ _post.title|| '无标题' }
         .forum-topic__preview #{ _post.intro?_post.intro:truncate(strip_html(_post.content),{length: 100,omission:'...'}) }
         if tags.length
           .forum-topic__tags
