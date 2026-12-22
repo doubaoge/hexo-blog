@@ -224,17 +224,10 @@
   flex-direction: column;
   gap: 14px;
 }
-@media screen and (min-width: 1100px) {
-  .forum-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: stretch;
-  }
-}
 .forum-topic {
   display: flex;
-  gap: 16px;
-  align-items: flex-start;
+  gap: 20px;
+  align-items: center;
   padding: 18px 20px;
   border: 1px solid var(--border-color);
   border-radius: 12px;
@@ -293,16 +286,25 @@
     }
   }
 }
-.forum-topic__side {
+.forum-topic__cover {
   flex-shrink: 0;
-  width: 80px;
-  text-align: right;
-  font-size: 13px;
-  color: var(--text-second-color);
-  line-height: 1.6;
+  width: 220px;
+  height: 144px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--img-bg-color);
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 .forum-topic__date {
-  margin-bottom: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--text-second-color);
 }
 
 // 分类/标签归档页沿用的左文右图旧列表（首页已替换为论坛风）

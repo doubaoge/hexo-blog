@@ -88,14 +88,14 @@
   }
   .forum-topic {
     flex-direction: column;
-    gap: 10px;
+    align-items: stretch;
+    gap: 12px;
     padding: 16px;
   }
-  .forum-topic__side {
+  .forum-topic__cover {
+    order: -1;
     width: 100%;
-    text-align: left;
-    display: flex;
-    gap: 12px;
+    height: 180px;
   }
   .term-cloud {
     flex-direction: column;
