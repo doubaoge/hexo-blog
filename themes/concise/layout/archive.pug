@@ -1,21 +1,9 @@
 section.archive-page.main-container
   -
-    const yearMap = {};
-    page.posts.data.forEach((post) => {
-      const year = time(post.date, 'YYYY');
-      (yearMap[year] = yearMap[year] || []).push(post);
-    });
-    const archiveGroups = Object.keys(yearMap).map((year) => ({ year, posts: yearMap[year] }));
+    const posts = page.posts.data;
   .forum-main
     .page-head
       h1 归档
       .page-head__meta 共 #{ page.posts.length } 篇文章
-    each group in archiveGroups
-      .archive-group
-        .archive-group__title #{ group.year }
-        .archive-list
-          each post in group.posts
-            .archive-item
-              a.archive-item__title(href=url_for(post.path)) #{ post.title || '无标题' }
-              .archive-item__date #{ time(post.date, 'YYYY-MM-DD') }
+    include ./partial/forum-topics.pug
     include ./partial/home-pager.pug
