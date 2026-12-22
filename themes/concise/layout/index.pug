@@ -4,6 +4,21 @@ section.home-page.main-container
     const forumCategories = (site.categories && site.categories.toArray()) || [];
   .home-forum
     aside.forum-sidebar
+      nav.home-nav
+        a.site-logo(href=url_for('/'), aria-label='回到首页') #{ config.author || '拾光小栈' }
+        ul.router-list
+          li.nav-item
+            a(href=url_for('/')) 主页
+          li.nav-item
+            a(href=url_for('categories/')) 分类
+          li.nav-item
+            a(href=url_for('archives/')) 归档
+          li.nav-item
+            a(href=url_for('tags/')) 标签
+          li.nav-item
+            a(href=url_for('friends/')) 友链
+        button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
+          != icon('search')
       .forum-sidebar__intro
         .forum-sidebar__title 技术分享 · 连接开发者
         .forum-sidebar__desc 在这里整理实践，记录开源工具与运维笔记

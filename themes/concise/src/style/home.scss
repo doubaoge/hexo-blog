@@ -21,6 +21,63 @@
   background: var(--bkg-color);
   overflow: hidden;
 }
+// 首页顶部导航并入左侧栏：LOGO、菜单、搜索纵向排列
+.home-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border-color);
+  .site-logo {
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-title-color);
+    text-decoration: none;
+    transition: color 0.35s ease-in-out;
+    &:hover {
+      color: var(--link-active-color);
+    }
+  }
+  .router-list {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .nav-item {
+    margin: 0;
+    font-weight: 600;
+    a {
+      display: inline-block;
+      padding: 6px 0;
+      color: var(--text-color);
+      transition: color 0.35s ease-in-out;
+      &:hover {
+        color: var(--link-active-color);
+      }
+    }
+  }
+  .search-toggle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-title-color);
+    cursor: pointer;
+    .icon {
+      width: 24px;
+      height: 24px;
+      font-size: 24px;
+    }
+  }
+}
 .forum-sidebar__intro {
   padding: 20px 20px 16px;
   border-bottom: 1px solid var(--border-color);

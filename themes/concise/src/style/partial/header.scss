@@ -5,6 +5,11 @@
   margin: 0 auto;
   width: 100%;
   box-sizing: border-box;
+  // 首页导航已并入左侧栏，顶部 header 不占导航行，压缩留白
+  &.home-header {
+    padding: 0;
+    padding-bottom: 0;
+  }
   nav {
     position: relative;
     display: flex;
