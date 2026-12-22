@@ -9,11 +9,11 @@ section.home-page.main-container
           != icon('brand')
         a.brand-head__logo(href=url_for('/'), aria-label='回到首页') #{ config.author || '拾光小栈' }
         .brand-head__desc 记录开源工具与运维笔记
+      .sidebar-card__search
+        button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
+          != icon('search')
+        span.sidebar-card__search-text 搜索文章…
       .sidebar-card
-        .sidebar-card__search
-          button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
-            != icon('search')
-          span.sidebar-card__search-text 搜索文章…
         nav.home-nav
           ul.router-list
             li.nav-item(class=is_home() ? 'active' : '')

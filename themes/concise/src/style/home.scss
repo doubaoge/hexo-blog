@@ -166,10 +166,11 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--caption-bg-color);
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bkg-color);
+  box-shadow: 0 8px 24px rgba(31, 45, 80, 0.08);
   .search-toggle {
     display: flex;
     align-items: center;
