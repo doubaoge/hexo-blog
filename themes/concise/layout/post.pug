@@ -66,8 +66,4 @@ section.post-page
               if page.next
                 .next
                   a(href=url_for(page.next.path), title=page.next.title) 下一篇 #{ page.next.title } →
-        if hasToc
-          aside.toc-sidebar(aria-label='文章大纲')
-            .toc-title 目录
-            != tocHtml
   include ./partial/comment.pug
