@@ -2,8 +2,6 @@ header.page-header
   //- 搜索按钮放在 <nav> 内部：与左侧 LOGO 一样用绝对定位挂在导航行上，
   //- 之前放在 <nav> 外侧时，首页文章列表把它挤到了内容右侧之外，视觉上看不到
   nav
-    button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
-      != icon('search')
     a.site-logo(href=url_for('/'), aria-label='回到首页') #{ config.author || '拾光小栈' }
     ul.router-list
       li.nav-item
@@ -16,6 +14,8 @@ header.page-header
         a(href=url_for('tags/')) 标签
       li.nav-item
         a(href=url_for('friends/')) 友链
+    button.search-toggle(type='button', aria-label='搜索', title='搜索 (Ctrl/⌘ + K)')
+      != icon('search')
   div.search-panel(role='dialog', aria-label='站内搜索')
     span.search-arrow(aria-hidden='true')
     .search-box
