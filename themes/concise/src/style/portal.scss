@@ -99,7 +99,7 @@ $portalPurple: #7a4fd6;
         border-radius: 9px;
         font-size: 15px;
         font-weight: 500;
-        color: #505050;
+        color: var(--text-color);
         transition: background-color 0.2s ease, color 0.2s ease;
       }
       &.active a,

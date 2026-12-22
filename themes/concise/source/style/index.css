@@ -28,7 +28,7 @@ html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abb
 .navbar__logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--text-title-color);flex-shrink:0}
 .navbar__mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#3385ff,#7a4fd6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
 .navbar__menu{display:flex;flex:1;gap:4px}
-.navbar__menu li a{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;font-size:15px;font-weight:500;color:#505050;transition:background-color .2s ease,color .2s ease}
+.navbar__menu li a{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:9px;font-size:15px;font-weight:500;color:var(--text-color);transition:background-color .2s ease,color .2s ease}
 .navbar__menu li.active a,.navbar__menu li a:hover{color:#3385ff;background:rgba(51,133,255,.08)}
 .navbar__actions{display:flex;align-items:center;gap:14px}
 .navbar .search-toggle{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid var(--border-color);border-radius:10px;background:var(--bkg-color);color:var(--text-title-color);cursor:pointer}
