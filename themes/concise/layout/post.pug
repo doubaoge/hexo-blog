@@ -55,11 +55,11 @@ section.post-page
         if theme.copyright.enable
           include ./partial/copyright.pug
         .post-pager
-          .prev
-            if page.prev
+          if page.prev
+            .prev
               a(href=url_for(page.prev.path), title=page.prev.title) ← 上一篇 #{ page.prev.title }
-          .next
-            if page.next
+          if page.next
+            .next
               a(href=url_for(page.next.path), title=page.next.title) 下一篇 #{ page.next.title } →
     if hasToc
       aside.toc-sidebar(aria-label='文章大纲')
