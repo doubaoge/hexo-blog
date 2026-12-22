@@ -4,6 +4,8 @@ section.post-page
     const defaultCover = url_for('images/default-cover.svg');
     const featureImage = page.featured_image ? url_for(page.featured_image) : defaultCover;
     const postCat = (page.categories && page.categories.data && page.categories.data[0]) || null;
+    const forumCategories = (site.categories && site.categories.toArray()) || [];
+    const sidebarActive = false;
     const tocConfig = theme.toc || {};
     const tocHtml =
       tocConfig.enable !== false && page.toc !== false
@@ -19,50 +21,53 @@ section.post-page
       /<img\b(?![^>]*\sloading=)/gi,
       '<img loading="lazy" decoding="async"'
     );
-  .post-layout
-    .post-main
-      if hasToc
-        details.toc-inline
-          summary 目录
-          != tocHtml
-      .post-card
-        .post-card__head
-          .post-card__meta
-            if postCat
-              a.post-card__cat(href=url_for(postCat.path)) #{ postCat.name }
-            span.post-card__date #{ time(page.date, 'YYYY-MM-DD') }
-          h1 #{ page.title }
-          if page.tags && page.tags.length
-            .post-card__tags
-              each tag in page.tags.data
-                a(href=url_for(tag.path)) ##{ tag.name }
-        .feature-img
-          //- 头图通常就是 LCP 元素，提高下载优先级；开启 image_size 时带上真实宽高
-          - const featureSize = page.featured_image ? image_size(page.featured_image) : null;
-          img(
-            src=featureImage,
-            alt=page.title || '封面图',
-            fetchpriority='high',
-            width=featureSize && featureSize.width,
-            height=featureSize && featureSize.height
-          )
-        article
-          if page.photos && page.photos.length
-            .post-gallery
-              each photo in page.photos
-                img(src=url_for(photo), loading='lazy', decoding='async', alt='')
-          .content !{ lazyContent }
-        if theme.copyright.enable
-          include ./partial/copyright.pug
-        .post-pager
-          if page.prev
-            .prev
-              a(href=url_for(page.prev.path), title=page.prev.title) ← 上一篇 #{ page.prev.title }
-          if page.next
-            .next
-              a(href=url_for(page.next.path), title=page.next.title) 下一篇 #{ page.next.title } →
-    if hasToc
-      aside.toc-sidebar(aria-label='文章大纲')
-        .toc-title 目录
-        != tocHtml
+  .home-forum
+    include ./partial/home-sidebar.pug
+    .forum-main
+      .post-layout
+        .post-main
+          if hasToc
+            details.toc-inline
+              summary 目录
+              != tocHtml
+          .post-card
+            .post-card__head
+              .post-card__meta
+                if postCat
+                  a.post-card__cat(href=url_for(postCat.path)) #{ postCat.name }
+                span.post-card__date #{ time(page.date, 'YYYY-MM-DD') }
+              h1 #{ page.title }
+              if page.tags && page.tags.length
+                .post-card__tags
+                  each tag in page.tags.data
+                    a(href=url_for(tag.path)) ##{ tag.name }
+            .feature-img
+              //- 头图通常就是 LCP 元素，提高下载优先级；开启 image_size 时带上真实宽高
+              - const featureSize = page.featured_image ? image_size(page.featured_image) : null;
+              img(
+                src=featureImage,
+                alt=page.title || '封面图',
+                fetchpriority='high',
+                width=featureSize && featureSize.width,
+                height=featureSize && featureSize.height
+              )
+            article
+              if page.photos && page.photos.length
+                .post-gallery
+                  each photo in page.photos
+                    img(src=url_for(photo), loading='lazy', decoding='async', alt='')
+              .content !{ lazyContent }
+            if theme.copyright.enable
+              include ./partial/copyright.pug
+            .post-pager
+              if page.prev
+                .prev
+                  a(href=url_for(page.prev.path), title=page.prev.title) ← 上一篇 #{ page.prev.title }
+              if page.next
+                .next
+                  a(href=url_for(page.next.path), title=page.next.title) 下一篇 #{ page.next.title } →
+        if hasToc
+          aside.toc-sidebar(aria-label='文章大纲')
+            .toc-title 目录
+            != tocHtml
   include ./partial/comment.pug
